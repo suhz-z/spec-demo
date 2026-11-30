@@ -14,7 +14,7 @@
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  padding-inline: clamp(18px, 3vw, 48px);
+  padding-inline: clamp(var(--sp-24), 4vw, var(--sp-64));
   margin-inline: auto;
 }
 
@@ -37,6 +37,8 @@
   min-height: 0;
   flex: 1;
   flex-direction: column;
+  /* Keep the cards clear of the footer border. */
+  padding-bottom: var(--sp-24);
 }
 
 #wireframe-app .flow-page-body > *:not(.checkout-scenery) {
@@ -57,8 +59,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding-inline: clamp(14px, 1.6vw, 24px);
+  gap: var(--sp-24);
+  padding-inline: clamp(var(--sp-16), 1.6vw, var(--sp-24));
   background: transparent;
 }
 
@@ -73,24 +75,36 @@
 /* Shared booking-flow footer: one contact line aligned to the right. */
 #wireframe-app .flow-page .flow-footer {
   display: flex;
-  min-height: 48px;
+  min-height: 56px;
   flex: 0 0 auto;
   align-items: center;
   border-top: 1px solid #e7ebe5;
   background: rgba(251, 250, 247, 0.92);
-  color: #7e8b81;
-  font-size: 10px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-page .flow-footer__inner {
   display: flex;
   width: 100%;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+}
+
+#wireframe-app .flow-page .sg-footer__brand {
+  color: #5f6b62;
+  font-size: var(--fs-xs);
+}
+
+#wireframe-app .flow-page .sg-footer__brand > span {
+  margin: 0 var(--sp-4);
+  color: #b9c3b8;
 }
 
 #wireframe-app .flow-page .flow-footer a {
   color: #2e5b46;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-decoration: none;
 }
@@ -100,8 +114,8 @@
 }
 
 #wireframe-app .flow-location {
-  color: #98a198;
-  font-size: 10px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -116,26 +130,26 @@
   min-width: 0;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-8);
 }
 
 #wireframe-app .journey-breadcrumbs .flow-meta {
   flex: 0 0 auto;
-  gap: 10px;
-  color: #7e8b81;
-  font-size: 10px;
+  gap: var(--sp-8);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.1em;
 }
 
 #wireframe-app .journey-breadcrumbs .flow-meta span {
-  color: #7e8b81;
+  color: #5f6b62;
 }
 
 #wireframe-app .journey-breadcrumbs a {
-  padding: 2px 0;
-  color: #78867c;
-  font: 500 11px var(--sans);
+  padding: var(--sp-0) 0;
+  color: #5f6b62;
+  font: 500 var(--fs-xs) var(--sans);
   text-decoration: none;
   transition: color 0.18s;
 }
@@ -151,8 +165,8 @@
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  color: #78847b;
-  font-size: 21px;
+  color: #5f6b62;
+  font-size: var(--fs-md);
   line-height: 1;
   text-decoration: none;
   transition:
@@ -170,15 +184,15 @@
   flex: 0 0 auto;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
-  padding: 16px 0 10px;
+  gap: var(--sp-24);
+  padding: var(--sp-24) 0 var(--sp-16);
 }
 
 #wireframe-app .flow-page-heading {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 18px;
+  gap: var(--sp-16);
 }
 
 #wireframe-app .flow-page-head h1 {
@@ -195,16 +209,16 @@
 }
 
 #wireframe-app .flow-page-head p {
-  margin: 6px 0 0;
+  margin: var(--sp-4) 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-page-aside {
   flex: 0 0 auto;
-  padding-bottom: 3px;
-  color: #879288;
-  font-size: 10px;
+  padding-bottom: var(--sp-4);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -215,11 +229,11 @@
   flex: 0 0 auto;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px 18px;
+  gap: var(--sp-4) var(--sp-16);
   border-top: 1px solid var(--line);
-  padding: 10px 0 13px;
-  color: #9aa39b;
-  font-size: 9px;
+  padding: var(--sp-8) 0 var(--sp-16);
+  color: #66736a;
+  font-size: var(--fs-xs);
   letter-spacing: 0.03em;
 }
 
@@ -233,20 +247,22 @@
   flex: 1;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 64px);
-  padding: clamp(10px, 2.4vh, 28px) 0;
+  gap: clamp(var(--sp-24), 4vw, var(--sp-64));
+  padding: clamp(var(--sp-8), 2.4vh, var(--sp-24)) 0;
 }
 
 #wireframe-app .landing-page h1 {
   max-width: 620px;
-  margin: 0 0 20px;
-  padding-left: 20px;
+  margin: 0 0 var(--sp-24);
+  padding-left: var(--sp-24);
   font-size: clamp(42px, 5.8vw, 78px);
 }
 
 #wireframe-app .landing-cta.primary {
-  margin-left: 20px;
-  margin-top: clamp(18px, 3.6vh, 34px);
+  margin-top: var(--sp-0);
+  margin-left: var(--sp-24);
+  min-height: 48px;
+  padding-inline: var(--sp-24);
   text-decoration: none;
 }
 
@@ -280,14 +296,14 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--sp-8);
+  padding: var(--sp-8);
 }
 
 #wireframe-app .landing-plan-frame figcaption {
   flex: 0 0 auto;
-  color: #98a198;
-  font-size: 9px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   text-align: center;
   text-transform: uppercase;
@@ -309,11 +325,11 @@
 #wireframe-app .landing-page .foot-stats {
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 16px;
+  gap: var(--sp-16);
 }
 
 #wireframe-app .landing-page .foot-stats b {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 /* --------------------------------------------------------------------------
@@ -326,8 +342,8 @@
   min-height: 0;
   flex: 1;
   align-items: stretch;
-  gap: 32px;
-  padding-bottom: 6px;
+  gap: var(--sp-40);
+  padding-bottom: var(--sp-4);
 }
 
 #wireframe-app .flow-plan-layout {
@@ -340,7 +356,7 @@
 
 #wireframe-app .flow-plan-layout--selected {
   grid-template-columns: minmax(0, 1fr) 440px;
-  column-gap: 32px;
+  column-gap: var(--sp-40);
 }
 
 #wireframe-app .flow-summary-grid {
@@ -360,18 +376,18 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 4px;
+  gap: var(--sp-16);
+  padding-bottom: var(--sp-4);
 }
 
 #wireframe-app .flow-plan-toolbar .floor-tabs {
   display: flex;
-  gap: 20px;
+  gap: var(--sp-24);
 }
 
 #wireframe-app .flow-plan-summary {
-  color: #8b968d;
-  font-size: 10px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -380,9 +396,9 @@
 #wireframe-app .flow-plan-legend {
   display: flex;
   align-items: center;
-  gap: 7px;
-  color: #78847a;
-  font-size: 10px;
+  gap: var(--sp-8);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   white-space: nowrap;
 }
 
@@ -396,7 +412,7 @@
   overflow: hidden;
   border: 1px solid #e7ebe4;
   background: #f0f3ed;
-  padding: 6px;
+  padding: var(--sp-4);
 }
 
 #wireframe-app .flow-plan-stage .sg-demo-plan {
@@ -413,9 +429,24 @@
   height: 100%;
 }
 
+/* The plan is enlarged inside its card; only the card scrolls to reveal it. */
+#wireframe-app .flow-plan-viewport {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+#wireframe-app .flow-plan-zoom-content {
+  width: 100%;
+  height: calc(100% * var(--plan-zoom, 1));
+}
+
 #wireframe-app .flow-plan-stage .sg-plan-loading {
   margin: 0;
-  padding: 20px;
+  padding: var(--sp-24);
 }
 
 #wireframe-app .flow-plan-stage .sg-plan-fallback {
@@ -441,10 +472,10 @@
   display: flex;
   flex: 0 0 auto;
   justify-content: space-between;
-  gap: 16px;
-  padding-top: 8px;
-  color: #9aa39b;
-  font-size: 9px;
+  gap: var(--sp-16);
+  padding-top: var(--sp-8);
+  color: #66736a;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-side-panel {
@@ -454,7 +485,7 @@
   overflow: auto;
   flex-direction: column;
   border-left: 1px solid #e4e9e2;
-  padding: 8px 0 8px 26px;
+  padding: var(--sp-8) 0 var(--sp-8) var(--sp-24);
   scrollbar-width: thin;
 }
 
@@ -475,26 +506,26 @@
 }
 
 #wireframe-app .flow-side-panel .panel-detail {
-  gap: 8px;
-  padding: 14px 0 8px;
+  gap: var(--sp-8);
+  padding: var(--sp-16) 0 var(--sp-8);
 }
 
 #wireframe-app .flow-side-panel .details {
-  margin-top: 6px;
-  padding-top: 5px;
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
 }
 
 #wireframe-app .flow-side-panel .detail-row {
-  padding: 7px 0;
+  padding: var(--sp-8) 0;
   line-height: 1.35;
 }
 
 #wireframe-app .flow-side-panel .price-line {
-  padding-top: 10px;
+  padding-top: var(--sp-8);
 }
 
 #wireframe-app .flow-side-panel .price-line b {
-  font-size: 21px;
+  font-size: var(--fs-md);
 }
 
 #wireframe-app .flow-side-panel .panel-empty {
@@ -504,15 +535,15 @@
 #wireframe-app .flow-side-panel .villa-title h2 {
   margin: 0;
   color: #29382f;
-  font-size: 27px;
+  font-size: var(--fs-xl);
   font-weight: 450;
   letter-spacing: -0.055em;
   line-height: 1.12;
 }
 
 #wireframe-app .flow-side-panel .villa-type {
-  font-size: 11px;
-  color: #758178;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
 }
 
 #wireframe-app .flow-side-panel .status {
@@ -521,26 +552,26 @@
 
 #wireframe-app .flow-side-panel .panel-cta {
   width: 100%;
-  margin: 16px 0 0;
+  margin: var(--sp-16) 0 0;
 }
 
 #wireframe-app .flow-side-panel .room-data {
-  margin-top: 18px;
+  margin-top: var(--sp-16);
 }
 
 #wireframe-app .flow-side-panel .panel-empty h2 {
   margin: 0;
   color: #526057;
-  font-size: 16px;
+  font-size: var(--fs-base);
   font-weight: 450;
   letter-spacing: -0.035em;
 }
 
 #wireframe-app .flow-side-panel .panel-empty p {
   max-width: 220px;
-  margin: 10px 0 0;
+  margin: var(--sp-8) 0 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   line-height: 1.6;
 }
 
@@ -549,10 +580,10 @@
    -------------------------------------------------------------------------- */
 
 #wireframe-app .flow-summary-grid {
-  align-items: start;
+  align-items: stretch;
   overflow: auto;
-  padding-top: 12px;
-  padding-bottom: 18px;
+  padding-top: var(--sp-16);
+  padding-bottom: var(--sp-16);
   scrollbar-width: thin;
 }
 
@@ -575,7 +606,7 @@
   cursor: grab;
   border: 1px solid #e7ebe4;
   background: #f0f3ed;
-  padding: 10px;
+  padding: var(--sp-8);
 }
 
 #wireframe-app .flow-summary-plan:fullscreen {
@@ -585,7 +616,7 @@
   max-height: none;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: var(--sp-24);
   border: 0;
   background: #f0f3ed;
 }
@@ -640,18 +671,17 @@
   max-height: 100%;
   object-fit: contain;
   overflow: hidden;
-  transform: translate(var(--plan-pan-x, 0px), var(--plan-pan-y, 0px))
-    scale(var(--plan-zoom, 1));
+  transform: translate(var(--plan-pan-x, 0px), var(--plan-pan-y, 0px)) scale(var(--plan-zoom, 1));
   transform-origin: center;
 }
 
 #wireframe-app .plot-summary-zoom {
   position: absolute;
   z-index: 2;
-  bottom: 16px;
-  left: 16px;
+  bottom: var(--sp-16);
+  left: var(--sp-16);
   display: grid;
-  gap: 6px;
+  gap: var(--sp-4);
 }
 
 #wireframe-app .plot-summary-zoom button {
@@ -663,7 +693,7 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.96);
   color: #26342b;
-  font: 500 22px/1 var(--sans);
+  font: 500 var(--fs-md)/1 var(--sans);
   box-shadow: none;
   cursor: pointer;
 }
@@ -674,56 +704,63 @@
 }
 
 #wireframe-app .plot-summary-zoom button:disabled {
-  color: #9aa39b;
+  color: #66736a;
   cursor: not-allowed;
+}
+
+/* Plot picker keeps its zoom controls beside the scrollable map viewport. */
+#wireframe-app .flow-plan-zoom {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 #wireframe-app .flow-payment-card {
   display: flex;
   flex-direction: column;
   border-left: 1px solid #e4e9e2;
-  padding: 4px 0 0 28px;
+  padding: var(--sp-4) 0 0 var(--sp-24);
 }
 
 #wireframe-app .flow-payment-card .price-intro {
-  padding-bottom: 12px;
+  padding-bottom: var(--sp-16);
 }
 
 #wireframe-app .flow-payment-card .price-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 14px;
-  padding-bottom: 14px;
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+  padding-bottom: var(--sp-16);
 }
 
 #wireframe-app .flow-payment-card .price-fact {
   display: grid;
-  gap: 2px;
+  gap: var(--sp-0);
 }
 
 #wireframe-app .flow-payment-card .price-fact + .price-fact {
-  padding-left: 12px;
+  padding-left: var(--sp-16);
   border-left: 1px solid #e4e9e2;
 }
 
 #wireframe-app .flow-payment-card .price-fact b {
   color: #26342b;
-  font-size: 16px;
+  font-size: var(--fs-base);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
 
 #wireframe-app .flow-payment-card .price-fact span {
-  color: #929d94;
-  font-size: 9px;
+  color: #66736a;
+  font-size: var(--fs-xs);
   line-height: 1.35;
 }
 
 #wireframe-app .flow-payment-card .price-intro > span {
-  color: #929d94;
-  font-size: 9px;
+  color: #66736a;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
 }
@@ -732,12 +769,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 6px;
+  gap: var(--sp-16);
+  margin-top: var(--sp-4);
 }
 
 #wireframe-app .flow-payment-card .price-title-row strong {
-  font-size: 23px;
+  font-size: var(--fs-lg);
 }
 
 #wireframe-app .flow-payment-card .booking-primary,
@@ -749,13 +786,13 @@
 
 #wireframe-app .flow-payment-card .booking-primary {
   position: relative;
-  margin-top: 20px;
+  margin-top: var(--sp-24);
 }
 
 #wireframe-app .flow-payment-card .booking-primary::before {
   content: "";
   position: absolute;
-  top: -10px;
+  top: calc(-1 * var(--sp-8));
   right: 0;
   left: 0;
   height: 1px;
@@ -763,37 +800,37 @@
 }
 
 #wireframe-app .flow-payment-card .prototype-note {
-  margin: 10px 0 0;
+  margin: var(--sp-8) 0 0;
 }
 
 /* Keep the whole summary visible on laptop screens without inner scrolling. */
 #wireframe-app .flow-summary-grid {
-  padding-bottom: 8px;
+  padding-bottom: var(--sp-8);
 }
 
 #wireframe-app .flow-payment-card .price-intro {
-  padding-bottom: 8px;
+  padding-bottom: var(--sp-8);
 }
 
 #wireframe-app .flow-payment-card .price-facts {
-  margin-bottom: 8px;
-  padding: 8px 0;
+  margin-bottom: var(--sp-8);
+  padding: var(--sp-8) 0;
 }
 
 #wireframe-app .flow-payment-card .price-breakdown .detail-row {
-  padding: 8px 0;
+  padding: var(--sp-8) 0;
 }
 
 #wireframe-app .flow-payment-card .pay-total {
-  padding: 10px 0 4px;
+  padding: var(--sp-8) 0 var(--sp-4);
 }
 
 #wireframe-app .flow-payment-card .terms-inline {
-  margin: 10px 0 0;
+  margin: var(--sp-8) 0 0;
 }
 
 #wireframe-app .flow-payment-card .terms-inline summary {
-  padding: 10px 0;
+  padding: var(--sp-8) 0;
 }
 
 @media (min-width: 901px) {
@@ -812,14 +849,14 @@
   flex: 1;
   grid-template-columns: minmax(0, 1fr) 280px;
   align-items: start;
-  gap: 76px;
+  gap: var(--sp-96);
   overflow: auto;
-  padding: 4px 0 24px;
+  padding: var(--sp-4) 0 var(--sp-24);
   scrollbar-width: thin;
 }
 
 #wireframe-app .flow-form-grid .customer-form {
-  gap: 17px;
+  gap: var(--sp-16);
 }
 
 #wireframe-app .flow-form-grid .form-note {
@@ -827,16 +864,16 @@
 }
 
 #wireframe-app .flow-form-grid .booking-aside {
-  padding-top: 2px;
+  padding-top: var(--sp-0);
 }
 
 #wireframe-app .flow-form-grid .aside-row {
   min-height: 38px;
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-form-grid .aside-row b {
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .inline-text-link {
@@ -859,9 +896,9 @@
   flex: 1;
   grid-template-columns: minmax(0, 1fr) 330px;
   align-items: start;
-  gap: 76px;
+  gap: var(--sp-96);
   overflow: auto;
-  padding: 4px 0 24px;
+  padding: var(--sp-4) 0 var(--sp-24);
   scrollbar-width: thin;
 }
 
@@ -884,12 +921,12 @@
   align-items: center;
   justify-content: center;
   overflow: auto;
-  padding: 0 0 22px;
+  padding: 0 0 var(--sp-24);
   scrollbar-width: thin;
 }
 
 #wireframe-app .flow-state-page .state-screen {
-  padding: 4px 0 0;
+  padding: var(--sp-4) 0 0;
 }
 
 #wireframe-app .flow-state-page .state-screen > p {
@@ -909,19 +946,19 @@
 }
 
 #wireframe-app .flow-payment-page .demo-outcomes {
-  margin-top: 22px;
+  margin-top: var(--sp-24);
 }
 
 #wireframe-app .flow-state-links {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 20px;
-  margin-top: 4px;
+  gap: var(--sp-4) var(--sp-24);
+  margin-top: var(--sp-4);
 }
 
 #wireframe-app .flow-state-links .text-back {
-  margin: 14px 0 0;
+  margin: var(--sp-16) 0 0;
 }
 
 #wireframe-app .flow-confirmation-actions {
@@ -931,23 +968,23 @@
 }
 
 #wireframe-app .flow-confirmation-actions .state-action {
-  margin: 24px auto 0;
+  margin: var(--sp-24) auto 0;
 }
 
 #wireframe-app .flow-confirmation-actions .text-back {
-  margin-top: 14px;
+  margin-top: var(--sp-16);
 }
 
 #wireframe-app .flow-check-status {
-  margin-top: 8px !important;
+  margin-top: var(--sp-8) !important;
 }
 
 #wireframe-app .flow-state-page .similar-villas a {
   min-width: 66px;
-  padding: 10px 13px;
+  padding: var(--sp-8) var(--sp-16);
   border: 1px solid #dce4da;
   color: #315e48;
-  font: 600 11px var(--sans);
+  font: 600 var(--fs-xs) var(--sans);
   text-align: center;
   text-decoration: none;
 }
@@ -968,17 +1005,17 @@
 @media (max-width: 1100px) {
   #wireframe-app .flow-summary-grid {
     grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 28px;
+    gap: var(--sp-24);
   }
 
   #wireframe-app .flow-plan-layout--selected {
     grid-template-columns: minmax(0, 1fr) 360px;
-    column-gap: 28px;
+    column-gap: var(--sp-24);
   }
 
   #wireframe-app .flow-form-grid,
   #wireframe-app .flow-review-grid {
-    gap: 40px;
+    gap: var(--sp-40);
   }
 }
 
@@ -990,8 +1027,8 @@
   #wireframe-app .landing-grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: 8px;
-    padding: 12px 0 4px;
+    gap: var(--sp-64);
+    padding: var(--sp-64) 0 var(--sp-24);
   }
 
   #wireframe-app .landing-copy {
@@ -999,18 +1036,18 @@
   }
 
   #wireframe-app .landing-page h1 {
-    margin-bottom: 11px;
+    margin-bottom: var(--sp-16);
     font-size: clamp(34px, 7vw, 52px);
   }
 
   #wireframe-app .landing-cta.primary {
-    margin-top: 14px;
+    margin-top: var(--sp-16);
   }
 
   #wireframe-app .flow-plan-layout {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 1fr) auto;
-    gap: 22px;
+    gap: var(--sp-24);
     column-gap: 0;
   }
 
@@ -1023,34 +1060,34 @@
     max-height: 190px;
     border-top: 1px solid #e4e9e2;
     border-left: 0;
-    padding: 10px 0 0;
+    padding: var(--sp-8) 0 0;
   }
 
   #wireframe-app .flow-side-panel .panel-detail {
-    padding: 10px 0 6px;
+    padding: var(--sp-8) 0 var(--sp-4);
   }
 
   #wireframe-app .flow-side-panel .panel-empty {
-    margin: 4px 0 0;
+    margin: var(--sp-4) 0 0;
   }
 
   #wireframe-app .flow-side-panel .panel-empty h2 {
-    font-size: 15px;
+    font-size: var(--fs-sm);
   }
 
   #wireframe-app .flow-side-panel .panel-empty p {
     max-width: none;
-    margin-top: 5px;
+    margin-top: var(--sp-4);
   }
 
   #wireframe-app .flow-side-panel .panel-cta {
-    margin-top: 10px;
+    margin-top: var(--sp-8);
   }
 
   #wireframe-app .flow-side-panel .details {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 18px;
+    gap: 0 var(--sp-16);
   }
 
   #wireframe-app .flow-side-panel .price-line {
@@ -1059,7 +1096,7 @@
 
   #wireframe-app .flow-page-head {
     align-items: center;
-    padding: 12px 0 8px;
+    padding: var(--sp-16) 0 var(--sp-8);
   }
 
   #wireframe-app .flow-page-aside {
@@ -1070,8 +1107,8 @@
   #wireframe-app .flow-form-grid,
   #wireframe-app .flow-review-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
-    padding-bottom: 20px;
+    gap: var(--sp-24);
+    padding-bottom: var(--sp-24);
   }
 
   #wireframe-app .flow-summary-plan {
@@ -1084,22 +1121,22 @@
   #wireframe-app .review-payment {
     border-top: 1px solid #e4e9e2;
     border-left: 0;
-    padding: 16px 0 0;
+    padding: var(--sp-16) 0 0;
   }
 
   #wireframe-app .flow-state-page {
-    padding-bottom: 18px;
+    padding-bottom: var(--sp-16);
   }
 }
 
 @media (max-width: 700px) {
   #wireframe-app .landing-page .foot-stats {
-    gap: 10px;
-    font-size: 8px;
+    gap: var(--sp-8);
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .landing-page .foot-stats b {
-    font-size: 10px;
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-header {
@@ -1107,11 +1144,11 @@
   }
 
   #wireframe-app .journey-breadcrumbs {
-    padding-top: 9px;
+    padding-top: var(--sp-8);
   }
 
   #wireframe-app .journey-breadcrumbs .flow-meta {
-    gap: 7px;
+    gap: var(--sp-8);
   }
 
   #wireframe-app .journey-breadcrumbs .flow-progress {
@@ -1119,38 +1156,38 @@
   }
 
   #wireframe-app .flow-page-head {
-    padding: 8px 0 7px;
+    padding: var(--sp-8) 0 var(--sp-8);
   }
 
   #wireframe-app .flow-page-heading {
-    gap: 10px;
+    gap: var(--sp-8);
   }
 
   #wireframe-app .flow-page-head h1 {
-    font-size: 22px;
+    font-size: var(--fs-md);
   }
 
   #wireframe-app .flow-page-head p {
-    margin-top: 4px;
-    font-size: 11px;
+    margin-top: var(--sp-4);
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-plan-toolbar {
     min-height: 28px;
-    padding-bottom: 4px;
+    padding-bottom: var(--sp-4);
   }
 
   #wireframe-app .flow-plan-summary,
   #wireframe-app .flow-plan-legend {
-    font-size: 9px;
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-plan-stage {
-    padding: 3px;
+    padding: var(--sp-4);
   }
 
   #wireframe-app .flow-plan-note {
-    font-size: 8px;
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-side-panel {
@@ -1158,30 +1195,30 @@
   }
 
   #wireframe-app .flow-side-panel .villa-title h2 {
-    font-size: 22px;
+    font-size: var(--fs-md);
   }
 
   #wireframe-app .flow-side-panel .details {
-    margin-top: 3px;
+    margin-top: var(--sp-4);
   }
 
   #wireframe-app .flow-side-panel .detail-row {
-    padding: 6px 0;
-    font-size: 10px;
+    padding: var(--sp-4) 0;
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-side-panel .detail-row b {
-    font-size: 10px;
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-page-foot {
-    font-size: 8px;
-    padding-bottom: 10px;
+    font-size: var(--fs-xs);
+    padding-bottom: var(--sp-8);
   }
 
   #wireframe-app .flow-summary-card {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: var(--sp-16);
   }
 
   #wireframe-app .flow-summary-plan {
@@ -1196,23 +1233,23 @@
   }
 
   #wireframe-app .flow-state-page .state-screen h2 {
-    font-size: 26px;
+    font-size: var(--fs-lg);
   }
 
   #wireframe-app .flow-state-page .state-screen > p {
-    font-size: 11px;
+    font-size: var(--fs-xs);
   }
 }
 
 @media (max-height: 680px) and (min-width: 901px) {
   #wireframe-app .landing-page h1 {
-    margin: 0 0 14px;
+    margin: 0 0 var(--sp-16);
     font-size: clamp(36px, 4.6vw, 58px);
   }
 
   #wireframe-app .landing-cta.primary {
     height: 52px;
-    margin-top: 14px;
+    margin-top: var(--sp-16);
   }
 
   #wireframe-app .flow-header {
@@ -1220,16 +1257,16 @@
   }
 
   #wireframe-app .flow-page-head {
-    padding-top: 12px;
-    padding-bottom: 10px;
+    padding-top: var(--sp-16);
+    padding-bottom: var(--sp-8);
   }
 
   #wireframe-app .flow-page-head h1 {
-    font-size: 29px;
+    font-size: var(--fs-xl);
   }
 
   #wireframe-app .flow-side-panel {
-    padding-top: 2px;
+    padding-top: var(--sp-0);
   }
 }
 
@@ -1237,56 +1274,56 @@
   #wireframe-app .flow-summary-grid,
   #wireframe-app .flow-plan-layout--selected {
     grid-template-columns: minmax(0, 1fr) 420px;
-    gap: 24px;
+    gap: var(--sp-24);
   }
 }
 
 @media (min-width: 901px) and (max-width: 1440px) and (max-height: 800px) {
   #wireframe-app .flow-page-head {
-    padding: 12px 0 8px;
+    padding: var(--sp-16) 0 var(--sp-8);
   }
 
   #wireframe-app .flow-plan-toolbar {
     min-height: 28px;
-    padding-bottom: 4px;
+    padding-bottom: var(--sp-4);
   }
 
   #wireframe-app .flow-page-foot {
-    padding: 7px 0 8px;
+    padding: var(--sp-8) 0 var(--sp-8);
   }
 
   #wireframe-app .flow-plan-note {
-    padding-top: 6px;
+    padding-top: var(--sp-4);
   }
 
   #wireframe-app .flow-side-panel {
-    padding-top: 4px;
+    padding-top: var(--sp-4);
   }
 
   #wireframe-app .flow-side-panel .panel-detail {
-    gap: 6px;
-    padding: 10px 0 6px;
+    gap: var(--sp-4);
+    padding: var(--sp-8) 0 var(--sp-4);
   }
 
   #wireframe-app .flow-side-panel .details {
-    margin-top: 5px;
-    padding-top: 4px;
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
   }
 
   #wireframe-app .flow-side-panel .detail-row {
-    padding: 6px 0;
+    padding: var(--sp-4) 0;
   }
 
   #wireframe-app .flow-side-panel .price-line {
-    padding-top: 8px;
+    padding-top: var(--sp-8);
   }
 
   #wireframe-app .flow-side-panel .price-line b {
-    font-size: 19px;
+    font-size: var(--fs-md);
   }
 
   #wireframe-app .flow-side-panel .panel-cta {
-    margin-top: 8px;
+    margin-top: var(--sp-8);
   }
 }
 
@@ -1311,7 +1348,7 @@
 #wireframe-app .flow-page .flow-footer,
 #wireframe-app .flow-page .flow-page-foot,
 #wireframe-app .flow-page .flow-payment-card {
-  zoom: 0.8;
+  zoom: 1;
 }
 
 #wireframe-app .flow-page--checkout .checkout-form,
@@ -1324,68 +1361,68 @@
 
 #wireframe-app .flow-page .journey-breadcrumbs a,
 #wireframe-app .flow-page .journey-breadcrumbs__trail > span {
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-page .journey-breadcrumbs .flow-meta {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .villa-title h2 {
-  font-size: 30px;
+  font-size: var(--fs-xl);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .villa-type {
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .detail-row {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .detail-row b {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .price-line span {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .price-line b {
-  font-size: 28px;
+  font-size: var(--fs-xl);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .price-line small {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-payment-card .price-title-row strong {
-  font-size: 30px;
+  font-size: var(--fs-xl);
 }
 
 #wireframe-app .flow-payment-card .price-title-row .status {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-payment-card .price-fact b {
-  font-size: 20px;
+  font-size: var(--fs-md);
 }
 
 #wireframe-app .flow-payment-card .price-fact span {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-payment-card .price-breakdown .detail-row,
 #wireframe-app .flow-payment-card .price-breakdown .detail-row b {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-payment-card .pay-total {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-payment-card .pay-total b {
-  font-size: 18px;
+  font-size: var(--fs-base);
 }
 
 /* --------------------------------------------------------------------------
@@ -1403,15 +1440,15 @@
 }
 
 #wireframe-app .flow-page--checkout .flow-header .flow-meta {
-  gap: 13px;
-  color: #7e8b81;
-  font-size: 10px;
+  gap: var(--sp-16);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.1em;
 }
 
 #wireframe-app .flow-page--checkout .flow-header .flow-step-label {
-  color: #7e8b81;
+  color: #5f6b62;
 }
 
 #wireframe-app .checkout-scenery {
@@ -1422,17 +1459,18 @@
   pointer-events: none;
 }
 
+/* Temporarily hidden; restore display: block to bring back the wave scenery. */
 #wireframe-app .checkout-waves {
   position: absolute;
   inset: 0;
-  display: block;
+  display: none;
   width: 100%;
   height: 100%;
 }
 
 #wireframe-app .checkout-leaves {
   position: absolute;
-  bottom: -10px;
+  bottom: calc(-1 * var(--sp-8));
   left: 40%;
   display: block;
   width: min(230px, 20vw);
@@ -1451,42 +1489,42 @@
   display: grid;
   min-height: 0;
   flex: 1;
-  align-items: start;
+  align-items: stretch;
   overflow: auto;
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding: 0 0 28px;
+  padding: 0 0 var(--sp-24);
   scrollbar-width: thin;
 }
 
 #wireframe-app .details-checkout-grid {
   grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
-  gap: clamp(40px, 4vw, 56px);
-  padding-top: 24px;
+  gap: clamp(var(--sp-40), 4vw, var(--sp-40));
+  padding-top: var(--sp-8);
 }
 
 #wireframe-app .review-checkout-grid {
   grid-template-columns: minmax(0, 1fr) minmax(290px, 390px);
-  align-items: start;
-  gap: clamp(32px, 3vw, 40px);
-  padding-top: 24px;
+  align-items: stretch;
+  gap: clamp(var(--sp-40), 3vw, var(--sp-40));
+  padding-top: var(--sp-24);
 }
 
 #wireframe-app .checkout-form {
   display: grid;
   max-width: 620px;
-  gap: 18px;
+  gap: var(--sp-16);
 }
 
 #wireframe-app .checkout-field {
   display: grid;
-  gap: 8px;
+  gap: var(--sp-8);
 }
 
 #wireframe-app .checkout-field > label {
   color: #3b4a40;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.005em;
 }
@@ -1499,34 +1537,34 @@
 
 #wireframe-app .checkout-input > svg {
   position: absolute;
-  left: 14px;
+  left: var(--sp-16);
   width: 18px;
   height: 18px;
-  color: #8a988d;
+  color: #5f6b62;
   pointer-events: none;
 }
 
 #wireframe-app .checkout-control {
   width: 100%;
   height: 46px;
-  padding: 0 14px;
+  padding: 0 var(--sp-16);
   border: 1px solid #e0e6dd;
   border-radius: 8px;
   outline: none;
   background: #fff;
   color: #26342b;
-  font: 400 13.5px var(--sans);
+  font: 400 var(--fs-sm) var(--sans);
   transition:
     border-color 0.18s ease,
     box-shadow 0.18s ease;
 }
 
 #wireframe-app .checkout-input .checkout-control {
-  padding-left: 42px;
+  padding-left: var(--sp-40);
 }
 
 #wireframe-app .checkout-control::placeholder {
-  color: #a0aaa2;
+  color: #6b7770;
 }
 
 #wireframe-app .checkout-control:hover {
@@ -1549,7 +1587,7 @@
 #wireframe-app .checkout-phone {
   display: grid;
   grid-template-columns: 82px minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--sp-8);
 }
 
 #wireframe-app .checkout-country {
@@ -1557,20 +1595,20 @@
   height: 46px;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 12px;
+  gap: var(--sp-8);
+  padding: 0 var(--sp-16);
   border: 1px solid #e0e6dd;
   border-radius: 8px;
   background: #fff;
   color: #3b4a40;
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   font-weight: 500;
 }
 
 #wireframe-app .checkout-country svg {
   width: 14px;
   height: 14px;
-  color: #7f8d83;
+  color: #5f6b62;
 }
 
 #wireframe-app .checkout-field .field-error {
@@ -1580,10 +1618,10 @@
 #wireframe-app .checkout-terms {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin-top: 1px;
+  gap: var(--sp-8);
+  margin-top: var(--sp-0);
   color: #5f6d62;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   line-height: 1.6;
   cursor: pointer;
 }
@@ -1625,14 +1663,14 @@
   height: 48px;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 2px;
-  padding: 0 18px;
+  gap: var(--sp-16);
+  margin-top: var(--sp-0);
+  padding: 0 var(--sp-16);
   border: 0;
   border-radius: 6px;
   background: #245b43;
   color: #fff;
-  font: 600 13px var(--sans);
+  font: 600 var(--fs-sm) var(--sans);
   letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
@@ -1663,8 +1701,8 @@
 
 #wireframe-app .checkout-eyebrow {
   display: block;
-  color: #7d8a7f;
-  font-size: 9px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1676,7 +1714,7 @@
   min-height: 350px;
   overflow: hidden;
   flex-direction: column;
-  padding: 28px 26px 30px;
+  padding: var(--sp-24) var(--sp-24) var(--sp-40);
   border: 1px solid #e5ebe2;
   border-radius: 14px;
   background: linear-gradient(180deg, #f7f8f4 0%, #f3f6f0 62%, #eff3eb 100%);
@@ -1691,23 +1729,23 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
-  margin: 17px 0 21px;
+  gap: var(--sp-16);
+  margin: var(--sp-16) 0 var(--sp-24);
 }
 
 #wireframe-app .selection-head h2 {
   margin: 0;
   color: #26342b;
-  font-size: 28px;
+  font-size: var(--fs-xl);
   font-weight: 450;
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
 
 #wireframe-app .selection-head p {
-  margin: 5px 0 0;
+  margin: var(--sp-4) 0 0;
   color: #6d7b70;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .checkout-thumb {
@@ -1745,18 +1783,18 @@
   min-height: 39px;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--sp-16);
   border-top: 1px solid rgba(111, 132, 111, 0.17);
   color: #7c897e;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .selection-row b {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--sp-8);
   color: #2f3d34;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-align: right;
 }
@@ -1768,7 +1806,7 @@
 }
 
 #wireframe-app .booking-summary-head .status {
-  margin-top: 10px;
+  margin-top: var(--sp-8);
 }
 
 #wireframe-app .status-dot {
@@ -1780,12 +1818,13 @@
   box-shadow: 0 0 0 3px rgba(63, 122, 86, 0.12);
 }
 
+/* Temporarily hidden; restore display: block to bring back the card wave. */
 #wireframe-app .selection-wave {
   position: absolute;
   right: 0;
   bottom: -1px;
   left: 0;
-  display: block;
+  display: none;
   width: 100%;
   height: 70px;
   pointer-events: none;
@@ -1799,38 +1838,38 @@
 }
 
 #wireframe-app .review-booking-summary {
-  padding: 12px 18px 24px 0;
+  padding: var(--sp-16) var(--sp-16) var(--sp-24) 0;
   background: transparent;
 }
 
 #wireframe-app .review-booking-summary .checkout-eyebrow,
 #wireframe-app .review-payment-card .checkout-eyebrow {
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .booking-summary-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin: 22px 0 24px;
-  padding-bottom: 24px;
+  gap: var(--sp-24);
+  margin: var(--sp-24) 0 var(--sp-24);
+  padding-bottom: var(--sp-24);
   border-bottom: 1px solid #e8ece6;
 }
 
 #wireframe-app .booking-summary-head h2 {
   margin: 0;
   color: #26342b;
-  font-size: 30px;
+  font-size: var(--fs-xl);
   font-weight: 450;
   letter-spacing: -0.04em;
   line-height: 1.05;
 }
 
 #wireframe-app .booking-summary-head p {
-  margin: 5px 0 0;
+  margin: var(--sp-4) 0 0;
   color: #6d7b70;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .booking-summary-head .checkout-thumb {
@@ -1846,7 +1885,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--sp-16);
 }
 
 #wireframe-app .buyer-head h3 {
@@ -1855,7 +1894,7 @@
 
 #wireframe-app .checkout-edit {
   color: #2e5b46;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: #c1cec0;
@@ -1869,16 +1908,16 @@
 
 #wireframe-app .buyer-facts {
   display: grid;
-  margin: 14px 0 0;
+  margin: var(--sp-16) 0 0;
 }
 
 #wireframe-app .buyer-facts div {
   display: grid;
   grid-template-columns: minmax(88px, 0.34fr) minmax(0, 1fr);
-  gap: 16px;
-  padding: 10px 0;
+  gap: var(--sp-16);
+  padding: var(--sp-8) 0;
   border-bottom: 1px solid #edf0ea;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .buyer-facts div:last-child {
@@ -1886,7 +1925,7 @@
 }
 
 #wireframe-app .buyer-facts dt {
-  color: #718075;
+  color: #5f6b62;
 }
 
 #wireframe-app .buyer-facts dd {
@@ -1899,7 +1938,7 @@
 #wireframe-app .review-payment-card {
   display: flex;
   flex-direction: column;
-  padding: 28px 28px 26px;
+  padding: var(--sp-24) var(--sp-24) var(--sp-24);
   border: 1px solid #e5ebe2;
   background: linear-gradient(180deg, #f7f8f4 0%, #f3f6f0 68%, #eff3eb 100%);
 }
@@ -1910,14 +1949,14 @@
 }
 
 #wireframe-app .review-payment-intro {
-  margin: 10px 0 0;
+  margin: var(--sp-8) 0 0;
   color: #617064;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   line-height: 1.55;
 }
 
 #wireframe-app .payment-rows {
-  margin: 20px 0 0;
+  margin: var(--sp-24) 0 0;
 }
 
 #wireframe-app .payment-row {
@@ -1925,22 +1964,22 @@
   min-height: 44px;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--sp-16);
   border-top: 1px solid rgba(111, 132, 111, 0.17);
   color: #596a5e;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .payment-row b {
   color: #2f3d34;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   text-align: right;
 }
 
 #wireframe-app .payment-row.emphasis {
   min-height: 54px;
-  margin-top: 8px;
+  margin-top: var(--sp-8);
   border-top: 1px solid rgba(71, 105, 75, 0.3);
   color: #26342b;
   font-weight: 650;
@@ -1948,11 +1987,11 @@
 
 #wireframe-app .payment-row.emphasis b {
   color: #26342b;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .review-payment-card .checkout-submit {
-  margin-top: 24px;
+  margin-top: var(--sp-24);
 }
 
 #wireframe-app .review-payment-card .selection-wave {
@@ -1962,7 +2001,7 @@
 
 #wireframe-app .review-recovery-card {
   width: min(100%, 560px);
-  padding: 36px 40px;
+  padding: var(--sp-40) var(--sp-40);
   border: 1px solid #e5ebe2;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.95);
@@ -1971,7 +2010,7 @@
 }
 
 #wireframe-app .review-recovery-card h2 {
-  margin: 12px 0 0;
+  margin: var(--sp-16) 0 0;
   color: #26342b;
   font-size: clamp(23px, 2.5vw, 30px);
   font-weight: 500;
@@ -1980,20 +2019,20 @@
 
 #wireframe-app .review-recovery-card > p {
   max-width: 420px;
-  margin: 10px auto 0;
+  margin: var(--sp-8) auto 0;
   color: #617064;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .review-recovery-card .state-action {
-  margin: 24px auto 0;
+  margin: var(--sp-24) auto 0;
 }
 
 #wireframe-app .review-recovery-card .text-back {
   display: block;
-  margin-top: 16px;
+  margin-top: var(--sp-16);
   color: #42624c;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2001,20 +2040,20 @@
 @media (max-width: 1100px) {
   #wireframe-app .details-checkout-grid {
     grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 32px;
+    gap: var(--sp-40);
   }
 
   #wireframe-app .review-checkout-grid {
     grid-template-columns: minmax(0, 1fr) 310px;
-    gap: 26px;
+    gap: var(--sp-24);
   }
 }
 
 @media (max-width: 720px) {
   #wireframe-app .checkout-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 26px;
-    padding-bottom: 24px;
+    gap: var(--sp-24);
+    padding-bottom: var(--sp-24);
   }
 
   #wireframe-app .checkout-form {
@@ -2023,19 +2062,19 @@
 
   #wireframe-app .selection-card {
     min-height: 0;
-    padding: 22px 22px 24px;
+    padding: var(--sp-24) var(--sp-24) var(--sp-24);
   }
 
   #wireframe-app .selection-rows {
-    margin-top: 4px;
+    margin-top: var(--sp-4);
   }
 
   #wireframe-app .review-payment-card {
-    padding: 22px 22px 23px;
+    padding: var(--sp-24) var(--sp-24) var(--sp-24);
   }
 
   #wireframe-app .review-booking-summary {
-    padding: 10px 0 12px;
+    padding: var(--sp-8) 0 var(--sp-16);
   }
 
   #wireframe-app .checkout-leaves {
@@ -2049,8 +2088,8 @@
   }
 
   #wireframe-app .flow-page--checkout .flow-header .flow-meta {
-    gap: 9px;
-    font-size: 9px;
+    gap: var(--sp-8);
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-page--checkout .flow-progress {
@@ -2058,7 +2097,7 @@
   }
 
   #wireframe-app .checkout-form {
-    gap: 16px;
+    gap: var(--sp-16);
   }
 
   #wireframe-app .checkout-control,
@@ -2068,7 +2107,7 @@
 
   #wireframe-app .selection-head h2,
   #wireframe-app .booking-summary-head h2 {
-    font-size: 23px;
+    font-size: var(--fs-lg);
   }
 
   #wireframe-app .checkout-thumb,
@@ -2118,7 +2157,7 @@
 #wireframe-app .review-payment-card .checkout-eyebrow,
 #wireframe-app .checkout-edit,
 #wireframe-app .selection-card .status {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 #wireframe-app .flow-page-head p,
@@ -2133,7 +2172,7 @@
 #wireframe-app .flow-state-page .state-screen > p,
 #wireframe-app .selection-head p,
 #wireframe-app .booking-summary-head p {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 /* Match payment outcome screens to the normal flow scale. */
@@ -2146,36 +2185,36 @@
 #wireframe-app .flow-state-page .state-action,
 #wireframe-app .flow-payment-page .demo-outcomes summary,
 #wireframe-app .flow-payment-page .outcome-actions button {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-header .sub-brand {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-header .sub-brand span {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 @media (max-width: 700px) {
   #wireframe-app .flow-header .sub-brand {
-    font-size: 12px;
+    font-size: var(--fs-xs);
   }
 
   #wireframe-app .flow-header .sub-brand span {
-    font-size: 10px;
+    font-size: var(--fs-xs);
   }
 }
 
 /* Keep page titles and back controls consistent across the booking flow. */
 #wireframe-app .flow-page .flow-page-head {
-  zoom: 0.8;
-  gap: 20px;
-  padding: 12px 0 8px;
+  zoom: 1;
+  gap: var(--sp-24);
+  padding: var(--sp-16) 0 var(--sp-8);
 }
 
 #wireframe-app .flow-page .flow-page-heading {
-  gap: 16px;
+  gap: var(--sp-16);
 }
 
 #wireframe-app .flow-page .flow-page-head h1 {
@@ -2186,57 +2225,57 @@
 #wireframe-app .flow-page .flow-page-head .flow-back {
   width: 34px;
   height: 34px;
-  font-size: 20px;
+  font-size: var(--fs-md);
 }
 
 /* Selected plot details: clearer labels, values, and section spacing. */
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .panel-top {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .panel-detail {
-  gap: 10px;
-  padding: 16px 0 12px;
+  gap: var(--sp-8);
+  padding: var(--sp-16) 0 var(--sp-16);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .villa-title h2 {
-  font-size: 30px;
+  font-size: var(--fs-xl);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .villa-type,
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .status,
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .price-line span,
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .price-line small {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .details {
-  margin-top: 10px;
-  padding-top: 8px;
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .detail-row {
-  padding: 9px 0;
-  font-size: 16px;
+  padding: var(--sp-8) 0;
+  font-size: var(--fs-base);
   line-height: 1.4;
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .detail-row b {
-  font-size: 16px;
+  font-size: var(--fs-base);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .price-line {
-  padding-top: 14px;
+  padding-top: var(--sp-16);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .price-line b {
-  font-size: 28px;
+  font-size: var(--fs-xl);
 }
 
 #wireframe-app .flow-plan-layout--selected .flow-side-panel .panel-cta {
   min-height: 52px;
-  margin-top: 18px;
-  font-size: 16px;
+  margin-top: var(--sp-16);
+  font-size: var(--fs-base);
 }
 
 @media (max-width: 700px) {
@@ -2245,97 +2284,542 @@
   }
 
   #wireframe-app .flow-plan-layout--selected .flow-side-panel .panel-detail {
-    gap: 8px;
-    padding: 12px 0 8px;
+    gap: var(--sp-8);
+    padding: var(--sp-16) 0 var(--sp-8);
   }
 
   #wireframe-app .flow-plan-layout--selected .flow-side-panel .villa-title h2 {
-    font-size: 26px;
+    font-size: var(--fs-lg);
   }
 
   #wireframe-app .flow-plan-layout--selected .flow-side-panel .details {
-    margin-top: 6px;
-    padding-top: 6px;
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
   }
 
   #wireframe-app .flow-plan-layout--selected .flow-side-panel .detail-row {
-    padding: 8px 0;
+    padding: var(--sp-8) 0;
   }
 
   #wireframe-app .flow-plan-layout--selected .flow-side-panel .panel-cta {
     min-height: 48px;
-    margin-top: 12px;
+    margin-top: var(--sp-16);
   }
 }
 
 /* Plot summary price card: clarify the total and give its sections room to scan. */
 #wireframe-app .flow-payment-card .price-intro {
-  padding-bottom: 12px;
+  padding-bottom: var(--sp-16);
 }
 
 #wireframe-app .flow-payment-card .price-intro > span,
 #wireframe-app .flow-payment-card .price-fact span,
 #wireframe-app .flow-payment-card .price-title-row .status {
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-payment-card .price-title-row {
-  margin-top: 8px;
+  margin-top: var(--sp-8);
 }
 
 #wireframe-app .flow-payment-card .price-title-row strong {
-  font-size: 28px;
+  font-size: var(--fs-xl);
   line-height: 1.15;
 }
 
 #wireframe-app .flow-payment-card .price-facts {
-  margin-bottom: 12px;
-  padding: 10px 0 12px;
+  margin-bottom: var(--sp-16);
+  padding: var(--sp-8) 0 var(--sp-16);
 }
 
 #wireframe-app .flow-payment-card .price-fact {
-  gap: 4px;
+  gap: var(--sp-4);
 }
 
 #wireframe-app .flow-payment-card .price-fact b {
-  font-size: 18px;
+  font-size: var(--fs-base);
 }
 
 #wireframe-app .flow-payment-card .price-breakdown .detail-row {
-  padding-block: 10px;
-  font-size: 15px;
+  padding-block: var(--sp-8);
+  font-size: var(--fs-sm);
   line-height: 1.4;
 }
 
 #wireframe-app .flow-payment-card .price-breakdown .detail-row b {
-  font-size: 15px;
+  font-size: var(--fs-sm);
 }
 
 #wireframe-app .flow-payment-card .pay-total {
-  padding: 12px 0 6px;
-  font-size: 16px;
+  padding: var(--sp-16) 0 var(--sp-4);
+  font-size: var(--fs-base);
   line-height: 1.4;
 }
 
 #wireframe-app .flow-payment-card .pay-total b {
-  font-size: 18px;
+  font-size: var(--fs-base);
 }
 
 #wireframe-app .flow-payment-card .terms-inline {
-  margin-top: 12px;
+  margin-top: var(--sp-16);
 }
 
 #wireframe-app .flow-payment-card .terms-inline summary,
 #wireframe-app .flow-payment-card .terms-inline p {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
 }
 
 #wireframe-app .flow-payment-card .terms-inline summary {
-  padding-block: 12px;
+  padding-block: var(--sp-16);
 }
 
 #wireframe-app .flow-payment-card .booking-primary {
-  margin-top: 22px;
-  font-size: 16px;
+  margin-top: var(--sp-24);
+  font-size: var(--fs-base);
+}
+
+/* Plot detail panel and selected-plot card. */
+#wireframe-app .flow-plan-layout--selected .flow-side-panel {
+  border: 1px solid #e5ebe2;
+  padding: var(--sp-24);
+}
+
+#wireframe-app .target-panel {
+  gap: var(--sp-16);
+  padding: 0;
+}
+
+/* Keep the action at the card's bottom edge when the panel matches the map height. */
+#wireframe-app .flow-plan-layout--selected .flow-side-panel .target-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+#wireframe-app .target-panel .villa-title h2 {
+  margin: 0;
+  color: #26342b;
+  font-size: var(--fs-lg);
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+
+#wireframe-app .target-panel .status.available {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: 0;
+  background: transparent;
+  color: #2f5d3d;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+#wireframe-app .target-panel .status-dot {
+  width: var(--sp-8);
+  height: var(--sp-8);
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #3f7a56;
+}
+
+#wireframe-app .target-panel .details {
+  border-top: 1px solid #edf0ea;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+#wireframe-app .target-panel .detail-row {
+  min-height: 40px;
+  padding: var(--sp-8) 0;
+  font-size: var(--fs-sm);
+}
+
+#wireframe-app .target-panel .detail-row span {
+  color: #5f6b62;
+}
+
+#wireframe-app .target-panel .detail-row b {
+  color: #26342b;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#wireframe-app .flow-plan-layout--selected .flow-side-panel .target-panel .panel-cta {
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding-inline: var(--sp-24);
+  font-size: var(--fs-sm);
+}
+
+#wireframe-app .selection-card .checkout-eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+#wireframe-app .selection-head h2 {
+  font-size: var(--fs-xl);
+}
+
+/* Customer details: form card and selected-plot card. */
+#wireframe-app .details-checkout-grid {
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: var(--sp-24);
+}
+
+#wireframe-app .details-form-card {
+  display: flex;
+  max-width: none;
+  flex-direction: column;
+  padding: var(--sp-24);
+  border: 1px solid #e5ebe2;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(32, 52, 41, 0.06);
+}
+
+#wireframe-app .details-form-card .checkout-submit {
+  margin-top: auto;
+}
+
+#wireframe-app .selection-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+}
+
+#wireframe-app .selection-card-head .checkout-eyebrow {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#wireframe-app .selection-card-head .checkout-edit {
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#wireframe-app .details-selection-card {
+  min-height: 0;
+  gap: var(--sp-16);
+  padding: var(--sp-24);
+  border: 1px solid #dfe9dc;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f7faf4 0%, #eff5ec 100%);
+}
+
+#wireframe-app .selection-map-frame {
+  display: flex;
+  min-height: 180px;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-16);
+  border: 1px solid #e5ebe2;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+#wireframe-app .selection-map-frame .sg-selected-plot {
+  width: 100%;
+  height: 100%;
+}
+
+#wireframe-app .selection-title {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+#wireframe-app .details-selection-card .selection-rows {
+  margin-top: 0;
+}
+
+#wireframe-app .selection-row--total {
+  padding-top: var(--sp-8);
+  border-top: 1px solid #cfd9cd;
+}
+
+#wireframe-app .selection-row--total b {
+  font-size: var(--fs-lg);
+}
+
+#wireframe-app .details-form-card .form-note {
+  margin-top: 0;
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+/* Vertical rhythm: keep the title gap, reclaim space elsewhere. */
+#wireframe-app .flow-page-body {
+  padding-bottom: var(--sp-16);
+}
+
+#wireframe-app .flow-page .flow-footer {
+  min-height: var(--sp-48);
+}
+
+#wireframe-app .checkout-grid {
+  padding-bottom: var(--sp-16);
+}
+
+/* Consistent title-to-content rhythm across the plot flow. */
+#wireframe-app .flow-page .flow-page-head {
+  padding-top: var(--sp-16);
+  padding-bottom: var(--sp-24);
+}
+
+/* Customer details sits closer to its form than the other flow pages. */
+#wireframe-app .flow-page:has(.details-checkout-grid) .flow-page-head {
+  padding-bottom: var(--sp-8);
+}
+
+#wireframe-app .flow-page .flow-plan-layout,
+#wireframe-app .flow-page .flow-summary-grid {
+  padding-top: 0;
+}
+
+/* The site plan card contains its toolbar, drawing and source note. */
+#wireframe-app .flow-plan-layout .flow-plan-main {
+  border: 1px solid #e5ebe2;
+  border-radius: 12px;
+  background: #f0f3ed;
+  box-shadow: 0 12px 40px rgba(32, 52, 41, 0.06);
+  padding: var(--sp-16);
+}
+
+#wireframe-app .flow-plan-layout .flow-plan-stage {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+#wireframe-app .flow-summary-card {
+  align-self: stretch;
+  border: 1px solid #e5ebe2;
+  border-radius: 12px;
+  background: #f0f3ed;
+  box-shadow: 0 12px 40px rgba(32, 52, 41, 0.06);
+  padding: var(--sp-16);
+}
+
+#wireframe-app .flow-summary-grid {
+  overflow: visible;
+}
+
+#wireframe-app .flow-summary-plan {
+  height: min(440px, calc(100svh - 330px));
+  min-height: 260px;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+#wireframe-app .flow-summary-plan img,
+#wireframe-app .flow-summary-plan .sg-demo-plan > svg {
+  max-height: 100%;
+}
+
+@media (max-width: 900px) {
+  #wireframe-app .flow-summary-plan {
+    height: clamp(240px, 40svh, 320px);
+  }
+}
+
+/* Plot details and summary price are self-contained cards. */
+#wireframe-app .flow-plan-layout--selected .flow-side-panel,
+#wireframe-app .flow-summary-grid .flow-payment-card {
+  align-self: stretch;
+  max-height: none;
+  overflow: visible;
+  border: 1px solid #e5ebe2;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(32, 52, 41, 0.06);
+  padding: var(--sp-24);
+}
+
+/* Anchor the booking action to the card's bottom edge when cards are equal height. */
+#wireframe-app .flow-summary-grid .flow-payment-card .booking-primary {
+  margin-top: auto;
+}
+
+#wireframe-app .flow-summary-grid .flow-payment-card .booking-primary::before {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  #wireframe-app .flow-page .flow-footer__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--sp-4);
+    padding-block: var(--sp-8);
+  }
+
+  #wireframe-app .flow-page .flow-footer .sg-footer__contact {
+    white-space: nowrap;
+  }
+
+  #wireframe-app .flow-page .sg-footer__brand,
+  #wireframe-app .flow-page .flow-footer a,
+  #wireframe-app .flow-page .flow-footer .sg-footer__label {
+    font-size: var(--fs-xs);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Review and pay: plot and customer details as two stacked cards.
+   -------------------------------------------------------------------------- */
+
+#wireframe-app .review-checkout-grid {
+  align-items: start;
+}
+
+#wireframe-app .review-left-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--sp-16);
+}
+
+#wireframe-app .review-booking-summary,
+#wireframe-app .review-customer-card {
+  padding: var(--sp-24);
+  border: 1px solid #e5ebe2;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(32, 52, 41, 0.06);
+}
+
+#wireframe-app .review-customer-card {
+  flex: none;
+}
+
+#wireframe-app .review-booking-summary .booking-summary-head {
+  margin: var(--sp-8) 0 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#wireframe-app .booking-summary-head h2 {
+  font-size: var(--fs-lg);
+}
+
+#wireframe-app .amount-due-box {
+  margin-bottom: var(--sp-24);
+  padding: var(--sp-16);
+  border: 1px solid #c9d7c8;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+#wireframe-app .amount-due-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  color: #26342b;
+  font-size: var(--fs-sm);
+}
+
+#wireframe-app .amount-due-row b {
+  color: #26342b;
+  font-size: var(--fs-xl);
+  font-weight: 500;
+}
+
+#wireframe-app .amount-due-caption {
+  display: block;
+  margin-top: var(--sp-4);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
+}
+
+#wireframe-app .review-payment-card .checkout-submit {
+  margin-top: var(--sp-24);
+}
+
+/* Fit the summary cards inside the available height so their bottoms are never clipped. */
+@media (min-width: 901px) {
+  #wireframe-app .flow-summary-grid .flow-summary-card {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    height: 100%;
+    min-height: 0;
+  }
+
+  #wireframe-app .flow-summary-grid .flow-summary-plan {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* Keep the summary compact so it does not need internal scrolling. */
+@media (min-width: 901px) {
+  #wireframe-app .flow-summary-grid .flow-summary-card {
+    height: auto;
+    align-items: start;
+  }
+
+  #wireframe-app .flow-summary-grid .flow-summary-plan {
+    height: min(440px, calc(100svh - 330px));
+    min-height: 260px;
+  }
+}
+
+/* On short or narrow screens the summary cards scroll inside the fixed page shell. */
+@media (max-width: 900px), (max-height: 760px) {
+  #wireframe-app .flow-summary-grid {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Customer details stays on one screen: no inner scroll, compact on small viewports. */
+#wireframe-app .details-checkout-grid {
+  overflow: visible;
+}
+
+@media (max-width: 720px) {
+  #wireframe-app .details-checkout-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #wireframe-app .details-selection-card {
+    display: none;
+  }
+
+  #wireframe-app .details-form-card {
+    gap: var(--sp-8);
+    padding: var(--sp-16);
+  }
+
+  #wireframe-app .checkout-field {
+    gap: var(--sp-4);
+  }
+
+  #wireframe-app .checkout-control,
+  #wireframe-app .checkout-country {
+    height: 40px;
+  }
+}
+
+@media (min-width: 721px) and (max-height: 720px) {
+  #wireframe-app .details-form-card,
+  #wireframe-app .details-selection-card {
+    gap: var(--sp-8);
+    padding: var(--sp-16);
+  }
+
+  #wireframe-app .details-selection-card .selection-map-frame {
+    min-height: 0;
+    flex: none;
+    height: 120px;
+  }
 }

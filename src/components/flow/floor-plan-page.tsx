@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 
+import { Button } from "@/components/ui/button";
 import { AssetFloorPlan, type DemoRoom } from "@/components/inventory/asset-floor-plan";
 
 import { FlowPageHead } from "./flow-chrome";
@@ -125,10 +126,12 @@ export function FloorPlanPage({ plot }: { plot: Plot }) {
                   </b>
                 </div>
               </div>
-              <Link className="sg-cta panel-cta" href={`/plots/${plot.id}/summary`}>
-                <span>View summary</span>
-                <span aria-hidden="true">↗</span>
-              </Link>
+              <Button asChild className="sg-cta panel-cta">
+                <Link href={`/plots/${plot.id}/summary`}>
+                  <span>View summary</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </Button>
             </div>
           ) : (
             <div className="panel-empty">
@@ -137,10 +140,12 @@ export function FloorPlanPage({ plot }: { plot: Plot }) {
                 Choose a room to read its labelled size. The floor plan illustrates a possible villa
                 arrangement on a {plot.area} plot.
               </p>
-              <Link className="sg-cta panel-cta" href={`/plots/${plot.id}/summary`}>
-                <span>View summary</span>
-                <span aria-hidden="true">↗</span>
-              </Link>
+              <Button asChild className="sg-cta panel-cta">
+                <Link href={`/plots/${plot.id}/summary`}>
+                  <span>View summary</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </Button>
             </div>
           )}
         </aside>

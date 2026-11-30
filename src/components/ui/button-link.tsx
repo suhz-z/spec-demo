@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
+import { buttonVariants } from "@/components/ui/button";
+
 import { cn } from "@/lib/cn";
 
 type ButtonLinkVariant = "primary" | "secondary" | "ghost";
@@ -25,9 +27,12 @@ export function ButtonLink({
     <Link
       {...props}
       className={cn(
+        buttonVariants({
+          variant: variant === "primary" ? "default" : variant,
+          size: size === "lg" ? "lg" : "default",
+        }),
         "sg-button",
         `sg-button--${variant}`,
-        size === "lg" && "sg-button--lg",
         block && "sg-button--block",
         className,
       )}

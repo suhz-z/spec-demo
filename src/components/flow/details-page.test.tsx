@@ -37,9 +37,9 @@ describe("DetailsPage", () => {
     );
 
     expect(screen.queryByText(/please provide your details/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/your details stay in this browser session/i)).toBeInTheDocument();
-    expect(screen.getByText("₹48,30,000")).toBeInTheDocument();
-    expect(screen.getByText("Enquiries open")).toHaveClass("status", "available");
+    expect(screen.queryByText(/booking amount on the next step/i)).not.toBeInTheDocument();
+    expect(screen.getByText("₹74,75,000")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Plot 3" })).toBeInTheDocument();
     expect(screen.queryByText("₹2.08 Cr")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /review payment/i }));

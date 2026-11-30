@@ -6,6 +6,9 @@ const DEMO_PHONE_HREF = "tel:+919000000000";
 function FooterContent({ className }: { className: string }) {
   return (
     <div className={className}>
+      <span className="sg-footer__brand">
+        Spectra Gardens <span aria-hidden="true">|</span> Premium Residential Plots
+      </span>
       <div className="sg-footer__contact">
         <span className="sg-footer__label">Contact us</span>
         <span aria-hidden="true">—</span>

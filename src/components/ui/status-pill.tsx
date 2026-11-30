@@ -1,3 +1,5 @@
+import { Badge } from "@/components/ui/badge";
+
 import { cn } from "@/lib/cn";
 
 export type VillaStatus = "available" | "reserved" | "booked";
@@ -20,8 +22,8 @@ export type StatusPillProps = {
  */
 export function StatusPill({ status, label, className }: StatusPillProps) {
   return (
-    <span className={cn("sg-status", `sg-status--${status}`, className)}>
+    <Badge variant="outline" className={cn("sg-status", `sg-status--${status}`, className)}>
       {label ?? DEFAULT_LABELS[status]}
-    </span>
+    </Badge>
   );
 }

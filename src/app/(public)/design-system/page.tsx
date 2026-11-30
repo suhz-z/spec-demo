@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Container } from "@/components/ui/container";
+import { Label } from "@/components/ui/label";
 import { StatusPill } from "@/components/ui/status-pill";
 import { TextField } from "@/components/ui/text-field";
 
@@ -174,11 +175,13 @@ export default function DesignSystemPage() {
             disabled
             defaultValue="preview@example.com"
           />
-          <Checkbox
-            label="I accept the booking terms and conditions."
-            name="demo-terms"
-            hint="Demo control only. The final terms require client approval."
-          />
+          <div className="flex items-start gap-2">
+            <Checkbox id="demo-terms" name="demo-terms" />
+            <Label htmlFor="demo-terms" className="text-sm leading-6">
+              I accept the booking terms and conditions.
+            </Label>
+          </div>
+          <p className="sg-note">Demo control only. The final terms require client approval.</p>
         </div>
       </section>
 

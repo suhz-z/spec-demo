@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
 import { FlowPageHead } from "./flow-chrome";
 import {
   FLOW_STEPS,
@@ -49,11 +52,11 @@ export function ConfirmationPage({ plot }: { plot: Plot }) {
     return (
       <FlowShell step={FLOW_STEPS.confirmation} crumbs={flowCrumbs("confirmation", plot.id)}>
         <div className="flow-state-page">
-          <div className="state-screen">
+          <Card className="state-screen">
             <div className="aside-label">CONFIRMATION</div>
             <h2>Loading confirmation</h2>
             <p>Reading the details held for this browser session.</p>
-          </div>
+          </Card>
         </div>
       </FlowShell>
     );
@@ -63,23 +66,22 @@ export function ConfirmationPage({ plot }: { plot: Plot }) {
     return (
       <FlowShell step={FLOW_STEPS.confirmation} crumbs={flowCrumbs("confirmation", plot.id)}>
         <div className="flow-state-page">
-          <div className="state-screen">
+          <Card className="state-screen">
             <div className="state-symbol pending" aria-hidden="true">
               !
             </div>
             <div className="aside-label">NOTHING TO CONFIRM</div>
             <h2>No payment found for this session</h2>
             <p>Return to payment to continue.</p>
-            <Link
-              className="sg-cta booking-primary state-action"
-              href={`/plots/${plot.id}/payment`}
-            >
-              Open payment <span aria-hidden="true">↗</span>
-            </Link>
+            <Button asChild className="sg-cta booking-primary state-action">
+              <Link href={`/plots/${plot.id}/payment`}>
+                Open payment <span aria-hidden="true">↗</span>
+              </Link>
+            </Button>
             <Link className="text-back" href="/plots">
               Back to the site plan
             </Link>
-          </div>
+          </Card>
         </div>
       </FlowShell>
     );
@@ -95,7 +97,7 @@ export function ConfirmationPage({ plot }: { plot: Plot }) {
       />
 
       <div className="flow-state-page">
-        <div className="state-screen confirmation-screen">
+        <Card className="state-screen confirmation-screen">
           <div className="state-symbol success" aria-hidden="true">
             ✓
           </div>
@@ -130,18 +132,18 @@ export function ConfirmationPage({ plot }: { plot: Plot }) {
             </div>
           </div>
           <div className="flow-confirmation-actions">
-            <button
+            <Button
               type="button"
               className="sg-cta booking-primary state-action"
               onClick={() => downloadSummary(plot, customer.name, reference)}
             >
               Download summary <span aria-hidden="true">↓</span>
-            </button>
+            </Button>
             <Link className="text-back" href="/plots">
               Done
             </Link>
           </div>
-        </div>
+        </Card>
       </div>
     </FlowShell>
   );

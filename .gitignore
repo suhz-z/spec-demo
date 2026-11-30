@@ -2,8 +2,7 @@
 node_modules/
 
 
-
-
+.openchamber/
 # Next.js
 .next/
 out/

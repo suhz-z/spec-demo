@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { AssetSitePlan } from "@/components/inventory/asset-site-plan";
 
 import { ArrowRightIcon, CheckoutScenery, SelectionWave } from "./checkout-art";
@@ -31,11 +33,11 @@ export function ReviewPage({ plot }: { plot: Plot }) {
           title="Review and pay"
         />
         <div className="flow-state-page">
-          <div className="review-recovery-card">
+          <Card className="review-recovery-card">
             <div className="aside-label">REVIEW</div>
             <h2>Loading your details</h2>
             <p>Reading the details held for this browser session.</p>
-          </div>
+          </Card>
         </div>
       </FlowShell>
     );
@@ -51,7 +53,7 @@ export function ReviewPage({ plot }: { plot: Plot }) {
           title="Review and pay"
         />
         <div className="flow-state-page">
-          <div className="review-recovery-card">
+          <Card className="review-recovery-card">
             <div className="state-symbol pending" aria-hidden="true">
               !
             </div>
@@ -61,13 +63,15 @@ export function ReviewPage({ plot }: { plot: Plot }) {
               Customer details are held only for this browser session. Enter them to continue to the
               payment review.
             </p>
-            <Link className="sg-cta booking-primary state-action" href={`/plots/${plot.id}/details`}>
-              Add customer details <span aria-hidden="true">↗</span>
-            </Link>
+            <Button asChild className="sg-cta booking-primary state-action">
+              <Link href={`/plots/${plot.id}/details`}>
+                Add customer details <span aria-hidden="true">↗</span>
+              </Link>
+            </Button>
             <Link className="text-back" href={`/plots/${plot.id}/summary`}>
               Back to selection
             </Link>
-          </div>
+          </Card>
         </div>
       </FlowShell>
     );
@@ -83,27 +87,30 @@ export function ReviewPage({ plot }: { plot: Plot }) {
       />
 
       <div className="checkout-grid review-checkout-grid">
-        <section className="review-booking-summary" aria-label="Booking details">
-          <div className="booking-summary-head">
-            <div>
-              <h2>Plot {plot.id}</h2>
-              <p>
-                {plot.area} <span aria-hidden="true">•</span> {formatSqFt(plot.areaSqFt)}
-              </p>
-              <span className="status available">Enquiries open</span>
+        <div className="review-left-column">
+          <section className="review-booking-summary" aria-label="Booking details">
+            <span className="checkout-eyebrow">YOUR PLOT</span>
+            <div className="booking-summary-head">
+              <div>
+                <h2>Plot {plot.id}</h2>
+                <p>
+                  {plot.area} <span aria-hidden="true">•</span> {formatSqFt(plot.areaSqFt)}
+                </p>
+                <span className="status available">Enquiries open</span>
+              </div>
+              <AssetSitePlan
+                readOnly
+                selectedOnly
+                selectedPlotId={plot.id}
+                label={`Plot ${plot.id} from the Moolaparambu site plan`}
+                onSelect={() => {}}
+                onPreview={() => {}}
+                onPlots={() => {}}
+              />
             </div>
-            <AssetSitePlan
-              readOnly
-              selectedOnly
-              selectedPlotId={plot.id}
-              label={`Plot ${plot.id} from the Moolaparambu site plan`}
-              onSelect={() => {}}
-              onPreview={() => {}}
-              onPlots={() => {}}
-            />
-          </div>
+          </section>
 
-          <div className="buyer-block">
+          <section className="review-customer-card" aria-label="Customer details">
             <div className="buyer-head">
               <h3 className="checkout-eyebrow">CUSTOMER DETAILS</h3>
               <Link className="checkout-edit" href={`/plots/${plot.id}/details`}>
@@ -124,10 +131,10 @@ export function ReviewPage({ plot }: { plot: Plot }) {
                 <dd>{customer.email}</dd>
               </div>
             </dl>
-          </div>
-        </section>
+          </section>
+        </div>
 
-        <aside className="review-payment-card" aria-label="Payment summary">
+        <Card className="review-payment-card" aria-label="Payment summary">
           <span className="checkout-eyebrow">PAYMENT SUMMARY</span>
           <p className="review-payment-intro">Final amounts will be confirmed by the sales team.</p>
           <div className="payment-rows">
@@ -136,25 +143,27 @@ export function ReviewPage({ plot }: { plot: Plot }) {
               <b>{formatRupees(pricing.propertyPrice)}</b>
             </div>
             <div className="payment-row">
-              <span>Booking advance</span>
-              <b>{formatRupees(pricing.bookingAdvance)}</b>
-            </div>
-            <div className="payment-row">
               <span>Taxes and charges</span>
               <b>{formatRupees(pricing.taxesAndCharges)}</b>
             </div>
-            <div className="payment-row emphasis">
+          </div>
+
+          <div className="amount-due-box">
+            <div className="amount-due-row">
               <span>Amount due now</span>
               <b>{formatRupees(pricing.bookingAdvance)}</b>
             </div>
+            <span className="amount-due-caption">Booking advance</span>
           </div>
 
-          <Link className="sg-cta checkout-submit" href={`/plots/${plot.id}/payment`}>
-            Continue to payment
-            <ArrowRightIcon />
-          </Link>
+          <Button asChild className="sg-cta checkout-submit">
+            <Link href={`/plots/${plot.id}/payment`}>
+              Continue to payment
+              <ArrowRightIcon />
+            </Link>
+          </Button>
           <SelectionWave />
-        </aside>
+        </Card>
       </div>
     </FlowShell>
   );

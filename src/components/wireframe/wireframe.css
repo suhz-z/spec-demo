@@ -2,14 +2,14 @@
   --bg: #f6f7f2;
   --paper: #fff;
   --ink: #1c2922;
-  --muted: #778078;
+  --muted: #5f6b62;
   --line: #dfe5dc;
   --green: #1f5945;
   --green-2: #dce9df;
   --green-3: #a9c8b0;
   --amber: #b7833b;
   --amber-bg: #f4ead8;
-  --grey: #89928c;
+  --grey: #66736a;
   --grey-bg: #e8ebe8;
   --road: #e6e9e2;
   --land: #eaf0e6;
@@ -66,7 +66,7 @@
 #wireframe-app .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: var(--sp-16);
   text-decoration: none;
   color: var(--ink);
 }
@@ -96,20 +96,20 @@
 #wireframe-app .brand-copy {
   display: grid;
   line-height: 1.08;
-  gap: 3px;
+  gap: var(--sp-4);
 }
 #wireframe-app .brand-copy strong {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.18em;
   font-weight: 700;
 }
 #wireframe-app .brand-copy span {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.32em;
   color: var(--muted);
 }
 #wireframe-app .top-meta {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -120,21 +120,21 @@
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 5.5vw;
-  padding: 48px 0 36px;
+  padding: var(--sp-40) 0 var(--sp-40);
 }
 #wireframe-app .intro-copy {
   max-width: 580px;
-  padding: 28px 0 30px;
+  padding: var(--sp-24) 0 var(--sp-40);
 }
 #wireframe-app .kicker {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 650;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--green);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sp-16);
 }
 #wireframe-app .kicker:before {
   content: "";
@@ -147,7 +147,7 @@
   line-height: 0.99;
   letter-spacing: -0.065em;
   font-weight: 500;
-  margin: 25px 0 24px;
+  margin: var(--sp-24) 0 var(--sp-24);
   max-width: 650px;
 }
 #wireframe-app h1 em {
@@ -157,18 +157,18 @@
   color: var(--green);
 }
 #wireframe-app .primary {
-  margin-top: 38px;
+  margin-top: var(--sp-40);
   border: 0;
   background: var(--green);
   color: #fff;
-  padding: 0 8px 0 24px;
+  padding: 0 var(--sp-8) 0 var(--sp-24);
   height: 58px;
   border-radius: 4px;
   display: inline-flex;
   align-items: center;
-  gap: 30px;
+  gap: var(--sp-40);
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   letter-spacing: 0.01em;
   cursor: pointer;
   transition:
@@ -186,7 +186,7 @@
   background: rgba(255, 255, 255, 0.13);
   display: grid;
   place-items: center;
-  font-size: 20px;
+  font-size: var(--fs-md);
   font-weight: 400;
 }
 #wireframe-app .art {
@@ -218,14 +218,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #8a938c;
-  font-size: 10px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 #wireframe-app .foot-stats {
   display: flex;
-  gap: 28px;
+  gap: var(--sp-24);
 }
 #wireframe-app .foot-stats b {
   color: #536157;
@@ -237,14 +237,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--sp-24);
 }
 #wireframe-app .back-link {
   border: 0;
   background: none;
-  padding: 8px 0;
+  padding: var(--sp-8) 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 #wireframe-app .back-link:hover {
@@ -256,21 +256,21 @@
   padding: 0;
   display: grid;
   place-items: center;
-  font-size: 21px;
+  font-size: var(--fs-md);
   line-height: 1;
 }
 #wireframe-app .flow-meta {
   display: flex;
-  gap: 10px;
+  gap: var(--sp-8);
   align-items: center;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
 #wireframe-app .step-dots {
   display: flex;
-  gap: 5px;
+  gap: var(--sp-4);
 }
 #wireframe-app .step-dots i {
   width: 20px;
@@ -282,83 +282,83 @@
   background: var(--green);
 }
 #wireframe-app .flow-intro {
-  padding: 38px 0 23px;
+  padding: var(--sp-40) 0 var(--sp-24);
   display: flex;
   justify-content: space-between;
   align-items: end;
-  gap: 20px;
+  gap: var(--sp-24);
 }
 #wireframe-app .flow-intro .kicker {
-  font-size: 9px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .flow-intro h2 {
   font-size: clamp(31px, 4vw, 46px);
   line-height: 1.08;
   font-weight: 500;
   letter-spacing: -0.05em;
-  margin: 12px 0 7px;
+  margin: var(--sp-16) 0 var(--sp-8);
 }
 #wireframe-app .flow-intro p {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 #wireframe-app .counts {
   display: flex;
-  gap: 20px;
+  gap: var(--sp-24);
   align-items: center;
-  padding-bottom: 5px;
+  padding-bottom: var(--sp-4);
   flex-wrap: wrap;
 }
 #wireframe-app .count {
   display: grid;
-  gap: 2px;
+  gap: var(--sp-0);
 }
 #wireframe-app .count b {
-  font-size: 18px;
+  font-size: var(--fs-base);
   font-weight: 550;
   letter-spacing: -0.04em;
 }
 #wireframe-app .count span {
-  font-size: 10px;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 #wireframe-app .flow-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 18px;
+  gap: var(--sp-16);
   align-items: stretch;
-  padding-bottom: 36px;
+  padding-bottom: var(--sp-40);
 }
 #wireframe-app .map-area {
   min-width: 0;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 17px;
+  padding: var(--sp-16);
   box-shadow: 0 8px 30px rgba(32, 52, 41, 0.025);
 }
 #wireframe-app .map-tools {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--sp-16);
   flex-wrap: wrap;
-  padding: 0 0 15px;
+  padding: 0 0 var(--sp-16);
 }
 #wireframe-app .filters {
   display: flex;
-  gap: 5px;
+  gap: var(--sp-4);
   align-items: center;
   flex-wrap: wrap;
 }
 #wireframe-app .filter {
   border: 1px solid transparent;
   background: transparent;
-  color: #7c867e;
-  padding: 7px 12px;
+  color: #5f6b62;
+  padding: var(--sp-8) var(--sp-16);
   border-radius: 3px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   cursor: pointer;
 }
 #wireframe-app .filter[aria-pressed="true"] {
@@ -370,9 +370,9 @@
 #wireframe-app .only-available {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #707a72;
-  font-size: 11px;
+  gap: var(--sp-8);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -395,16 +395,16 @@
 }
 #wireframe-app .map-legend {
   display: flex;
-  gap: 18px;
+  gap: var(--sp-16);
   align-items: center;
   flex-wrap: wrap;
-  padding: 13px 2px 0;
-  color: #7f8981;
-  font-size: 10px;
+  padding: var(--sp-16) var(--sp-0) 0;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .legend-item {
   display: flex;
-  gap: 7px;
+  gap: var(--sp-8);
   align-items: center;
 }
 #wireframe-app .swatch {
@@ -415,8 +415,8 @@
 }
 #wireframe-app .map-disclaimer {
   margin-left: auto;
-  color: #a0a8a1;
-  font-size: 9px;
+  color: #6b7770;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .site-outline {
   fill: #f9fbf7;
@@ -447,13 +447,13 @@
   stroke-width: 1.2;
 }
 #wireframe-app .map-label {
-  fill: #7d897f;
-  font: 600 12px var(--sans);
+  fill: #5f6b62;
+  font: 600 var(--fs-sm) var(--sans);
   text-anchor: middle;
 }
 #wireframe-app .map-small {
-  fill: #9aa49b;
-  font: 500 10px var(--sans);
+  fill: #5f6b62;
+  font: 500 var(--fs-xs) var(--sans);
   text-anchor: middle;
   letter-spacing: 0.08em;
 }
@@ -474,7 +474,7 @@
   rx: 4;
 }
 #wireframe-app .plot text {
-  font: 600 12px var(--sans);
+  font: 600 var(--fs-sm) var(--sans);
   text-anchor: middle;
   dominant-baseline: middle;
   pointer-events: none;
@@ -484,7 +484,7 @@
   stroke: #82aa89;
 }
 #wireframe-app .plot.available text {
-  fill: #477653;
+  fill: #2f5d3d;
 }
 #wireframe-app .plot.reserved rect {
   fill: #f5ecd9;
@@ -517,8 +517,8 @@
 }
 #wireframe-app .north {
   position: absolute;
-  top: 13px;
-  right: 14px;
+  top: var(--sp-16);
+  right: var(--sp-16);
   width: 30px;
   height: 30px;
   border: 1px solid #dce3d9;
@@ -526,14 +526,14 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font: 600 9px var(--sans);
-  color: #7b897d;
+  font: 600 var(--fs-xs) var(--sans);
+  color: #5f6b62;
 }
 #wireframe-app .side-panel {
   border: 1px solid var(--line);
   border-radius: 5px;
   background: #fff;
-  padding: 21px;
+  padding: var(--sp-24);
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -542,17 +542,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  color: #99a198;
-  font-size: 9px;
+  gap: var(--sp-8);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 #wireframe-app .panel-empty {
   margin: auto 0;
   display: grid;
-  gap: 13px;
-  padding: 28px 0;
+  gap: var(--sp-16);
+  padding: var(--sp-24) 0;
 }
 #wireframe-app .empty-symbol {
   width: 38px;
@@ -565,7 +565,7 @@
   font: 22px var(--serif);
 }
 #wireframe-app .panel-empty h3 {
-  font-size: 23px;
+  font-size: var(--fs-lg);
   line-height: 1.13;
   letter-spacing: -0.04em;
   font-weight: 500;
@@ -573,91 +573,91 @@
   max-width: 190px;
 }
 #wireframe-app .panel-empty p {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--muted);
   margin: 0;
   max-width: 210px;
 }
 #wireframe-app .panel-detail {
-  padding: 29px 0 16px;
+  padding: var(--sp-40) 0 var(--sp-16);
   display: grid;
-  gap: 12px;
+  gap: var(--sp-16);
 }
 #wireframe-app .villa-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--sp-8);
 }
 #wireframe-app .villa-title h3 {
   font-weight: 500;
-  font-size: 29px;
+  font-size: var(--fs-xl);
   letter-spacing: -0.055em;
   margin: 0;
 }
 #wireframe-app .status {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
-  padding: 5px 8px;
+  padding: var(--sp-4) var(--sp-8);
   border-radius: 2px;
 }
 #wireframe-app .status.available {
   background: #e4f0e4;
-  color: #477653;
+  color: #2f5d3d;
 }
 #wireframe-app .status.reserved {
   background: #f5ecd9;
-  color: #98713a;
+  color: #7a5620;
 }
 #wireframe-app .status.booked {
   background: #e9ece9;
-  color: #737d75;
+  color: #4f5a52;
 }
 #wireframe-app .villa-type {
-  font-size: 12px;
-  color: #78837a;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
 }
 #wireframe-app .details {
   border-top: 1px solid #edf0eb;
-  margin-top: 8px;
-  padding-top: 10px;
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
   display: grid;
   gap: 0;
 }
 #wireframe-app .detail-row {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
+  gap: var(--sp-16);
+  padding: var(--sp-8) 0;
   border-bottom: 1px solid #f0f2ee;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .detail-row span {
-  color: #849087;
+  color: #5f6b62;
 }
 #wireframe-app .detail-row b {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 550;
   text-align: right;
   color: #39483e;
 }
 #wireframe-app .price-line {
-  padding: 17px 0 4px;
+  padding: var(--sp-16) 0 var(--sp-4);
   display: grid;
-  gap: 4px;
+  gap: var(--sp-4);
 }
 #wireframe-app .price-line span {
-  font-size: 10px;
-  color: #879188;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
 }
 #wireframe-app .price-line b {
-  font-size: 22px;
+  font-size: var(--fs-md);
   letter-spacing: -0.04em;
   font-weight: 550;
 }
 #wireframe-app .price-line small {
-  font-size: 9px;
-  color: #9aa39c;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
 }
 #wireframe-app .panel-action {
   width: 100%;
@@ -666,46 +666,46 @@
   border: 0;
   border-radius: 3px;
   color: #fff;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   cursor: pointer;
   margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 15px;
+  padding: 0 var(--sp-16);
 }
 #wireframe-app .panel-action:hover {
   background: #174a38;
 }
 #wireframe-app .panel-action[disabled] {
   background: #d9dfd9;
-  color: #7f8980;
+  color: #5f6b62;
 }
 #wireframe-app .flow-footer {
   border-top: 1px solid var(--line);
-  padding: 13px 0 20px;
+  padding: var(--sp-16) 0 var(--sp-24);
   display: flex;
   justify-content: space-between;
-  gap: 15px;
-  color: #9aa39b;
-  font-size: 9px;
+  gap: var(--sp-16);
+  color: #66736a;
+  font-size: var(--fs-xs);
   letter-spacing: 0.04em;
 }
 #wireframe-app .villa-screen {
-  padding-bottom: 42px;
+  padding-bottom: var(--sp-40);
 }
 #wireframe-app .villa-heading {
-  padding: 30px 0 22px;
+  padding: var(--sp-40) 0 var(--sp-24);
   display: flex;
   align-items: end;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--sp-24);
 }
 #wireframe-app .breadcrumb {
-  font-size: 10px;
-  color: #8b958d;
-  margin-bottom: 9px;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
+  margin-bottom: var(--sp-8);
 }
 #wireframe-app .breadcrumb button {
   border: 0;
@@ -716,47 +716,47 @@
   font-size: inherit;
 }
 #wireframe-app .villa-heading h2 {
-  font-size: 34px;
+  font-size: var(--fs-2xl);
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 1.1;
   margin: 0;
 }
 #wireframe-app .villa-heading p {
-  margin: 7px 0 0;
+  margin: var(--sp-8) 0 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .villa-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 18px;
+  gap: var(--sp-16);
 }
 #wireframe-app .plan-card,
 #wireframe-app .room-card {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 18px;
+  padding: var(--sp-16);
 }
 #wireframe-app .plan-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  padding-bottom: 16px;
+  gap: var(--sp-16);
+  padding-bottom: var(--sp-16);
 }
 #wireframe-app .floor-tabs {
   display: flex;
-  gap: 5px;
+  gap: var(--sp-4);
 }
 #wireframe-app .floor-tab {
-  padding: 8px 13px;
+  padding: var(--sp-8) var(--sp-16);
   border: 1px solid #e1e7df;
   background: #fff;
   border-radius: 3px;
-  font-size: 11px;
-  color: #7f8a81;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
   cursor: pointer;
 }
 #wireframe-app .floor-tab[aria-pressed="true"] {
@@ -767,7 +767,7 @@
 #wireframe-app .plan-art {
   background: #f8faf6;
   border: 1px solid #edf0ea;
-  padding: 12px;
+  padding: var(--sp-16);
 }
 #wireframe-app .floor-svg {
   width: 100%;
@@ -794,7 +794,7 @@
   stroke-width: 3;
 }
 #wireframe-app .room-name {
-  font: 600 12px var(--sans);
+  font: 600 var(--fs-sm) var(--sans);
   fill: #435247;
   text-anchor: middle;
   pointer-events: none;
@@ -808,39 +808,39 @@
 #wireframe-app .plan-caption {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-  color: #929c93;
-  font-size: 9px;
+  gap: var(--sp-16);
+  padding-top: var(--sp-16);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .room-card {
   display: flex;
   flex-direction: column;
 }
 #wireframe-app .room-card h3 {
-  font-size: 21px;
+  font-size: var(--fs-md);
   letter-spacing: -0.04em;
   font-weight: 500;
-  margin: 18px 0 8px;
+  margin: var(--sp-16) 0 var(--sp-8);
 }
 #wireframe-app .room-card p {
   color: var(--muted);
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .room-data {
-  margin-top: 20px;
+  margin-top: var(--sp-24);
   border-top: 1px solid #edf0eb;
 }
 #wireframe-app .room-data div {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 0;
+  gap: var(--sp-8);
+  padding: var(--sp-8) 0;
   border-bottom: 1px solid #f0f2ee;
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .room-data span {
-  color: #879188;
+  color: #5f6b62;
 }
 #wireframe-app .room-data b {
   font-weight: 550;
@@ -849,45 +849,45 @@
   margin-top: auto;
 }
 #wireframe-app .summary-heading {
-  padding: 30px 0 22px;
+  padding: var(--sp-40) 0 var(--sp-24);
 }
 #wireframe-app .summary-heading .kicker {
-  font-size: 9px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .summary-heading h2 {
   font-size: clamp(32px, 4vw, 46px);
   font-weight: 500;
   letter-spacing: -0.05em;
-  margin: 12px 0 7px;
+  margin: var(--sp-16) 0 var(--sp-8);
 }
 #wireframe-app .summary-heading p {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .summary-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 18px;
-  padding-bottom: 38px;
+  gap: var(--sp-16);
+  padding-bottom: var(--sp-40);
 }
 #wireframe-app .summary-card,
 #wireframe-app .payment-card {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 23px;
+  padding: var(--sp-24);
 }
 #wireframe-app .summary-card {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: var(--sp-24);
   align-items: center;
 }
 #wireframe-app .summary-plan {
   background: #f8faf6;
   border: 1px solid #edf0ea;
-  padding: 14px;
+  padding: var(--sp-16);
   min-height: 230px;
   display: grid;
   place-items: center;
@@ -899,67 +899,67 @@
 }
 #wireframe-app .summary-facts {
   display: grid;
-  gap: 18px;
+  gap: var(--sp-16);
 }
 #wireframe-app .summary-facts h3 {
-  font-size: 27px;
+  font-size: var(--fs-xl);
   font-weight: 500;
   letter-spacing: -0.05em;
   margin: 0;
 }
 #wireframe-app .summary-facts p {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--muted);
-  margin: 4px 0 0;
+  margin: var(--sp-4) 0 0;
 }
 #wireframe-app .fact-list {
   border-top: 1px solid #edf0eb;
 }
 #wireframe-app .fact-list .detail-row {
-  padding: 11px 0;
+  padding: var(--sp-16) 0;
 }
 #wireframe-app .payment-card {
   display: flex;
   flex-direction: column;
 }
 #wireframe-app .payment-card h3 {
-  font-size: 20px;
+  font-size: var(--fs-md);
   font-weight: 500;
   letter-spacing: -0.04em;
-  margin: 16px 0 5px;
+  margin: var(--sp-16) 0 var(--sp-4);
 }
 #wireframe-app .payment-card > p {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--muted);
-  margin: 0 0 15px;
+  margin: 0 0 var(--sp-16);
 }
 #wireframe-app .price-breakdown {
   border-top: 1px solid #edf0eb;
 }
 #wireframe-app .price-breakdown .detail-row {
-  padding: 11px 0;
+  padding: var(--sp-16) 0;
 }
 #wireframe-app .price-breakdown .detail-row b {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .pay-total {
   border-top: 1px solid #dfe6dd;
-  padding: 15px 0 5px;
-  margin-top: 2px;
+  padding: var(--sp-16) 0 var(--sp-4);
+  margin-top: var(--sp-0);
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 11px;
+  gap: var(--sp-8);
+  font-size: var(--fs-xs);
 }
 #wireframe-app .pay-total b {
-  font-size: 15px;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 #wireframe-app .price-confirm {
-  font-size: 9px;
-  color: #929d93;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
   line-height: 1.55;
-  margin: 12px 0 18px;
+  margin: var(--sp-16) 0 var(--sp-16);
 }
 #wireframe-app .sales-link {
   height: 48px;
@@ -967,11 +967,11 @@
   color: #fff;
   text-decoration: none;
   border-radius: 3px;
-  padding: 0 15px;
+  padding: 0 var(--sp-16);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 #wireframe-app .sales-link:hover {
@@ -981,7 +981,7 @@
 @media (max-width: 900px) {
   #wireframe-app .intro-grid {
     grid-template-columns: 1fr 0.9fr;
-    gap: 25px;
+    gap: var(--sp-24);
   }
   #wireframe-app .art {
     min-height: 420px;
@@ -991,10 +991,10 @@
     grid-template-columns: minmax(0, 1fr) 270px;
   }
   #wireframe-app .map-area {
-    padding: 12px;
+    padding: var(--sp-16);
   }
   #wireframe-app .side-panel {
-    padding: 17px;
+    padding: var(--sp-16);
   }
 }
 @media (max-width: 700px) {
@@ -1005,14 +1005,14 @@
     height: 70px;
   }
   #wireframe-app .top-meta {
-    font-size: 9px;
+    font-size: var(--fs-xs);
   }
   #wireframe-app .intro-grid {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
-    padding: 54px 0 25px;
+    gap: var(--sp-8);
+    padding: var(--sp-40) 0 var(--sp-24);
     min-height: auto;
   }
   #wireframe-app .intro-copy {
@@ -1020,15 +1020,15 @@
   }
   #wireframe-app .intro-grid h1 {
     font-size: clamp(50px, 14vw, 76px);
-    margin: 21px 0;
+    margin: var(--sp-24) 0;
   }
   #wireframe-app .primary {
-    margin-top: 27px;
+    margin-top: var(--sp-24);
     height: 54px;
   }
   #wireframe-app .art {
     min-height: 280px;
-    margin-top: 10px;
+    margin-top: var(--sp-8);
   }
   #wireframe-app .art-map {
     max-width: 440px;
@@ -1036,40 +1036,40 @@
   #wireframe-app .intro-foot {
     min-height: 65px;
     align-items: flex-start;
-    padding-top: 15px;
-    gap: 10px;
+    padding-top: var(--sp-16);
+    gap: var(--sp-8);
     flex-direction: column;
   }
   #wireframe-app .foot-stats {
-    gap: 15px;
+    gap: var(--sp-16);
   }
   #wireframe-app .flow-header {
     height: 65px;
   }
   #wireframe-app .flow-meta {
-    font-size: 8px;
+    font-size: var(--fs-xs);
   }
   #wireframe-app .flow-intro {
-    padding: 27px 0 18px;
+    padding: var(--sp-24) 0 var(--sp-16);
     display: block;
   }
   #wireframe-app .counts {
-    padding-top: 16px;
-    gap: 18px;
+    padding-top: var(--sp-16);
+    gap: var(--sp-16);
   }
   #wireframe-app .flow-layout,
   #wireframe-app .villa-grid {
     grid-template-columns: 1fr;
   }
   #wireframe-app .map-area {
-    padding: 10px;
+    padding: var(--sp-8);
   }
   #wireframe-app .map-frame svg {
     min-height: 220px;
   }
   #wireframe-app .map-legend {
-    gap: 10px;
-    font-size: 9px;
+    gap: var(--sp-8);
+    font-size: var(--fs-xs);
   }
   #wireframe-app .map-disclaimer {
     width: 100%;
@@ -1079,29 +1079,29 @@
     min-height: 350px;
   }
   #wireframe-app .panel-empty {
-    margin: 18px 0;
-    padding: 10px 0;
+    margin: var(--sp-16) 0;
+    padding: var(--sp-8) 0;
   }
   #wireframe-app .panel-detail {
-    padding: 20px 0 12px;
+    padding: var(--sp-24) 0 var(--sp-16);
   }
   #wireframe-app .panel-action {
-    margin-top: 12px;
+    margin-top: var(--sp-16);
   }
   #wireframe-app .flow-footer {
-    font-size: 8px;
+    font-size: var(--fs-xs);
     flex-wrap: wrap;
   }
   #wireframe-app .villa-heading {
-    padding: 24px 0 17px;
+    padding: var(--sp-24) 0 var(--sp-16);
     display: block;
   }
   #wireframe-app .villa-heading h2 {
-    font-size: 30px;
+    font-size: var(--fs-xl);
   }
   #wireframe-app .plan-card,
   #wireframe-app .room-card {
-    padding: 12px;
+    padding: var(--sp-16);
   }
   #wireframe-app .plan-toolbar {
     align-items: flex-start;
@@ -1133,16 +1133,16 @@
 #wireframe-app .sub-brand {
   display: inline-flex;
   align-items: baseline;
-  gap: 7px;
+  gap: var(--sp-8);
   color: #28372e;
   text-decoration: none;
-  font: 700 11px/1 var(--sans);
+  font: 700 var(--fs-xs)/1 var(--sans);
   letter-spacing: 0.19em;
   white-space: nowrap;
 }
 #wireframe-app .sub-brand span {
-  color: #7c887f;
-  font-size: 9px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.22em;
 }
@@ -1152,12 +1152,12 @@
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 20px;
+  gap: var(--sp-24);
 }
 #wireframe-app .flow-header .back-link {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: #657168;
-  padding: 8px 0;
+  padding: var(--sp-8) 0;
 }
 #wireframe-app .flow-header .back-link:hover,
 #wireframe-app .title-with-back .back-link:hover,
@@ -1170,19 +1170,19 @@
   padding: 0;
   display: grid;
   place-items: center;
-  font-size: 21px;
+  font-size: var(--fs-md);
   line-height: 1;
 }
 #wireframe-app .title-with-back {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--sp-24);
 }
 #wireframe-app .title-with-back .back-link,
 #wireframe-app .villa-heading-main .back-link {
   flex: 0 0 auto;
-  color: #78847b;
-  font-size: 12px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .title-with-back .back-link:before,
 #wireframe-app .villa-heading-main .back-link:before {
@@ -1193,7 +1193,7 @@
 #wireframe-app .villa-heading-main {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--sp-24);
   min-width: 0;
 }
 #wireframe-app .villa-heading-main > div {
@@ -1202,17 +1202,17 @@
 #wireframe-app .flow-meta {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 10px;
+  gap: var(--sp-8);
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
-  color: #98a198;
+  color: #5f6b62;
   font-weight: 600;
 }
 #wireframe-app .flow-meta span {
   color: #c0c8c0;
 }
 #wireframe-app .flow-intro {
-  padding: 42px 0 24px;
+  padding: var(--sp-40) 0 var(--sp-24);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1228,9 +1228,9 @@
 }
 #wireframe-app .flow-layout {
   grid-template-columns: minmax(0, 1fr) 290px;
-  gap: 48px;
+  gap: var(--sp-40);
   align-items: start;
-  padding-bottom: 64px;
+  padding-bottom: var(--sp-64);
 }
 #wireframe-app .map-area {
   min-width: 0;
@@ -1241,20 +1241,20 @@
   box-shadow: none;
 }
 #wireframe-app .map-tools {
-  padding: 0 0 16px;
+  padding: 0 0 var(--sp-16);
   min-height: 42px;
 }
 #wireframe-app .filters {
-  gap: 17px;
+  gap: var(--sp-16);
 }
 #wireframe-app .filter {
-  padding: 8px 0 7px;
+  padding: var(--sp-8) 0 var(--sp-8);
   border: 0;
   border-bottom: 1px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: #8a958c;
-  font-size: 12px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   transition:
     color 0.18s,
     border-color 0.18s;
@@ -1269,9 +1269,9 @@
   color: #315e48;
 }
 #wireframe-app .only-available {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: #657168;
-  gap: 7px;
+  gap: var(--sp-8);
 }
 #wireframe-app .only-available input {
   width: 13px;
@@ -1287,121 +1287,121 @@
   min-height: 0;
 }
 #wireframe-app .north {
-  top: 14px;
-  right: 14px;
+  top: var(--sp-16);
+  right: var(--sp-16);
   width: auto;
   height: auto;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #78867b;
-  font-size: 10px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .map-legend {
-  padding: 13px 0 0;
-  gap: 17px;
-  color: #78847a;
-  font-size: 10px;
+  padding: var(--sp-16) 0 0;
+  gap: var(--sp-16);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .map-disclaimer {
-  font-size: 9px;
-  color: #9aa39b;
+  font-size: var(--fs-xs);
+  color: #66736a;
 }
 #wireframe-app .side-panel {
   position: sticky;
-  top: 24px;
+  top: var(--sp-24);
   min-height: 0;
-  padding: 10px 0 10px 26px;
+  padding: var(--sp-8) 0 var(--sp-8) var(--sp-24);
   background: transparent;
   border: 0;
   border-left: 1px solid #e4e9e2;
   border-radius: 0;
 }
 #wireframe-app .panel-top {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
-  color: #929d94;
+  color: #66736a;
 }
 #wireframe-app .panel-empty {
-  margin: 64px 0 0;
+  margin: var(--sp-64) 0 0;
   padding: 0;
   gap: 0;
 }
 #wireframe-app .panel-empty h3 {
   max-width: none;
-  font-size: 17px;
+  font-size: var(--fs-base);
   font-weight: 450;
   letter-spacing: -0.035em;
   color: #526057;
 }
 #wireframe-app .panel-detail {
-  padding: 23px 0 14px;
-  gap: 10px;
+  padding: var(--sp-24) 0 var(--sp-16);
+  gap: var(--sp-8);
 }
 #wireframe-app .villa-title h3 {
-  font-size: 27px;
+  font-size: var(--fs-xl);
   letter-spacing: -0.055em;
 }
 #wireframe-app .status {
-  padding: 4px 7px;
-  font-size: 9px;
+  padding: var(--sp-4) var(--sp-8);
+  font-size: var(--fs-xs);
   letter-spacing: 0.02em;
   border-radius: 2px;
 }
 #wireframe-app .villa-type {
-  font-size: 11px;
-  color: #758178;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
 }
 #wireframe-app .details {
-  margin-top: 8px;
-  padding-top: 7px;
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-8);
   border-top: 1px solid #e8ece6;
 }
 #wireframe-app .detail-row {
-  padding: 10px 0;
+  padding: var(--sp-8) 0;
   border-bottom: 1px solid #e9ede7;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .detail-row span {
-  color: #849087;
+  color: #5f6b62;
 }
 #wireframe-app .detail-row b {
   font-weight: 550;
   color: #35443a;
 }
 #wireframe-app .price-line {
-  padding: 17px 0 0;
-  gap: 3px;
+  padding: var(--sp-16) 0 0;
+  gap: var(--sp-4);
 }
 #wireframe-app .price-line span {
-  font-size: 10px;
-  color: #879188;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
 }
 #wireframe-app .price-line b {
-  font-size: 24px;
+  font-size: var(--fs-lg);
   font-weight: 500;
   color: #28372e;
 }
 #wireframe-app .price-line small {
-  font-size: 9px;
-  color: #9aa39c;
+  font-size: var(--fs-xs);
+  color: #5f6b62;
 }
 #wireframe-app .panel-action {
   width: auto;
   height: auto;
   min-height: 0;
-  margin: 22px 0 0;
-  padding: 0 0 8px;
+  margin: var(--sp-24) 0 0;
+  padding: 0 0 var(--sp-8);
   display: inline-flex;
-  gap: 25px;
+  gap: var(--sp-24);
   justify-content: flex-start;
   background: transparent;
   border: 0;
   border-bottom: 1px solid #bfcbbf;
   border-radius: 0;
   color: #315e48;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 #wireframe-app .panel-action:hover {
@@ -1411,28 +1411,28 @@
 }
 #wireframe-app .panel-action[disabled] {
   background: transparent;
-  color: #9ca69d;
+  color: #5f6b62;
   border-color: #d8ded7;
 }
 #wireframe-app .flow-footer {
   display: none;
 }
 #wireframe-app .villa-screen {
-  padding-bottom: 58px;
+  padding-bottom: var(--sp-64);
 }
 #wireframe-app .villa-heading {
-  padding: 39px 0 25px;
+  padding: var(--sp-40) 0 var(--sp-24);
   align-items: end;
 }
 #wireframe-app .villa-context {
-  margin-bottom: 8px;
-  color: #8b968d;
-  font-size: 10px;
+  margin-bottom: var(--sp-8);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 #wireframe-app .villa-heading h2 {
-  font-size: 34px;
+  font-size: var(--fs-2xl);
   font-weight: 450;
   letter-spacing: -0.055em;
   color: #26342b;
@@ -1442,7 +1442,7 @@
 }
 #wireframe-app .villa-grid {
   grid-template-columns: minmax(0, 1fr) 270px;
-  gap: 48px;
+  gap: var(--sp-40);
   align-items: start;
 }
 #wireframe-app .plan-card {
@@ -1452,20 +1452,20 @@
   border-radius: 0;
 }
 #wireframe-app .plan-toolbar {
-  padding: 0 0 15px;
+  padding: 0 0 var(--sp-16);
   align-items: center;
 }
 #wireframe-app .floor-tabs {
-  gap: 20px;
+  gap: var(--sp-24);
 }
 #wireframe-app .floor-tab {
-  padding: 8px 0 9px;
+  padding: var(--sp-8) 0 var(--sp-8);
   border: 0;
   border-bottom: 1px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: #879288;
-  font-size: 12px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .floor-tab[aria-pressed="true"] {
   background: transparent;
@@ -1476,7 +1476,7 @@
   color: #315e48;
 }
 #wireframe-app .plan-art {
-  padding: 8px;
+  padding: var(--sp-8);
   background: #f0f3ed;
   border: 0;
   border-radius: 2px;
@@ -1507,15 +1507,15 @@
   fill: #89968b;
 }
 #wireframe-app .plan-caption {
-  padding-top: 10px;
-  color: #9aa39b;
-  font-size: 9px;
+  padding-top: var(--sp-8);
+  color: #66736a;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .room-card {
   position: sticky;
-  top: 24px;
+  top: var(--sp-24);
   min-height: 0;
-  padding: 10px 0 10px 26px;
+  padding: var(--sp-8) 0 var(--sp-8) var(--sp-24);
   display: flex;
   flex-direction: column;
   background: transparent;
@@ -1524,8 +1524,8 @@
   border-radius: 0;
 }
 #wireframe-app .room-card h3 {
-  margin: 26px 0 0;
-  font-size: 24px;
+  margin: var(--sp-24) 0 0;
+  font-size: var(--fs-lg);
   font-weight: 450;
   letter-spacing: -0.05em;
   color: #29382f;
@@ -1534,50 +1534,50 @@
   display: none;
 }
 #wireframe-app .room-data {
-  margin-top: 22px;
+  margin-top: var(--sp-24);
   border-top: 1px solid #e8ece6;
 }
 #wireframe-app .room-data div {
-  padding: 11px 0;
+  padding: var(--sp-16) 0;
   border-bottom: 1px solid #e9ede7;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .room-data span {
-  color: #879188;
+  color: #5f6b62;
 }
 #wireframe-app .room-data b {
   font-weight: 550;
   color: #35443a;
 }
 #wireframe-app .room-card .panel-action {
-  margin-top: 27px;
+  margin-top: var(--sp-24);
 }
 #wireframe-app .summary-heading {
-  padding: 42px 0 30px;
+  padding: var(--sp-40) 0 var(--sp-40);
 }
 #wireframe-app .summary-grid {
   grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 80px;
-  padding-bottom: 66px;
+  gap: var(--sp-96);
+  padding-bottom: var(--sp-64);
   align-items: start;
 }
 #wireframe-app .summary-card {
   display: block;
-  padding: 8px 0 0;
+  padding: var(--sp-8) 0 0;
   background: transparent;
   border: 0;
   border-radius: 0;
 }
 #wireframe-app .summary-lead {
-  padding: 0 0 27px;
+  padding: 0 0 var(--sp-24);
 }
 #wireframe-app .summary-eyebrow {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.13em;
-  color: #929d94;
+  color: #66736a;
 }
 #wireframe-app .summary-lead h3 {
-  margin: 13px 0 5px;
+  margin: var(--sp-16) 0 var(--sp-4);
   font-size: clamp(34px, 4vw, 48px);
   line-height: 1;
   font-weight: 450;
@@ -1586,37 +1586,37 @@
 }
 #wireframe-app .summary-lead p {
   margin: 0;
-  color: #78847b;
-  font-size: 12px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .fact-list {
   border-top: 1px solid #e5eae3;
   max-width: 620px;
 }
 #wireframe-app .fact-list .detail-row {
-  padding: 14px 0;
-  font-size: 12px;
+  padding: var(--sp-16) 0;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .fact-list .detail-row b {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .payment-card {
   display: flex;
   flex-direction: column;
-  padding: 8px 0 0;
+  padding: var(--sp-8) 0 0;
   background: transparent;
   border: 0;
   border-radius: 0;
   border-left: 1px solid #e4e9e2;
-  padding-left: 28px;
+  padding-left: var(--sp-24);
 }
 #wireframe-app .price-intro {
   display: grid;
   gap: 0;
-  padding: 0 0 22px;
+  padding: 0 0 var(--sp-24);
 }
 #wireframe-app .price-intro strong {
-  font-size: 32px;
+  font-size: var(--fs-2xl);
   font-weight: 500;
   letter-spacing: -0.05em;
   color: #28372e;
@@ -1625,39 +1625,39 @@
   border-top: 1px solid #e5eae3;
 }
 #wireframe-app .price-breakdown .detail-row {
-  padding: 12px 0;
-  font-size: 11px;
+  padding: var(--sp-16) 0;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .price-breakdown .detail-row b {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .pay-total {
-  padding: 15px 0 5px;
+  padding: var(--sp-16) 0 var(--sp-4);
   border-top: 1px solid #dfe6dd;
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .pay-total b {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 #wireframe-app .price-confirm {
-  margin: 13px 0 17px;
-  font-size: 9px;
+  margin: var(--sp-16) 0 var(--sp-16);
+  font-size: var(--fs-xs);
   line-height: 1.55;
-  color: #929d93;
+  color: #5f6b62;
 }
 #wireframe-app .sales-link {
   height: auto;
   min-height: 0;
   align-self: flex-start;
-  gap: 24px;
-  padding: 0 0 8px;
+  gap: var(--sp-24);
+  padding: 0 0 var(--sp-8);
   background: transparent;
   color: #315e48;
   border-radius: 0;
   border: 0;
   border-bottom: 1px solid #bfcbbf;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 #wireframe-app .sales-link:hover {
@@ -1674,15 +1674,15 @@
   }
   #wireframe-app .flow-layout {
     grid-template-columns: minmax(0, 1fr) 255px;
-    gap: 28px;
+    gap: var(--sp-24);
   }
   #wireframe-app .villa-grid {
     grid-template-columns: minmax(0, 1fr) 240px;
-    gap: 28px;
+    gap: var(--sp-24);
   }
   #wireframe-app .summary-grid {
     grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 38px;
+    gap: var(--sp-40);
   }
 }
 @media (max-width: 700px) {
@@ -1694,56 +1694,56 @@
   #wireframe-app .flow-header {
     height: 66px;
     grid-template-columns: 1fr auto;
-    gap: 10px;
+    gap: var(--sp-8);
   }
   #wireframe-app .sub-brand {
-    font-size: 10px;
-    gap: 5px;
+    font-size: var(--fs-xs);
+    gap: var(--sp-4);
   }
   #wireframe-app .sub-brand span {
-    font-size: 8px;
+    font-size: var(--fs-xs);
   }
   #wireframe-app .flow-meta {
-    font-size: 9px;
-    gap: 5px;
+    font-size: var(--fs-xs);
+    gap: var(--sp-4);
   }
   #wireframe-app .title-with-back {
-    gap: 12px;
+    gap: var(--sp-16);
     align-items: baseline;
   }
   #wireframe-app .title-with-back .back-link,
   #wireframe-app .villa-heading-main .back-link {
-    font-size: 11px;
+    font-size: var(--fs-xs);
   }
   #wireframe-app .villa-heading-main {
-    gap: 12px;
+    gap: var(--sp-16);
     align-items: center;
   }
   #wireframe-app .flow-intro {
-    padding: 30px 0 19px;
+    padding: var(--sp-40) 0 var(--sp-24);
   }
   #wireframe-app .flow-intro h2,
   #wireframe-app .summary-heading h2 {
-    font-size: 29px;
+    font-size: var(--fs-xl);
   }
   #wireframe-app .flow-layout,
   #wireframe-app .villa-grid,
   #wireframe-app .summary-grid {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: var(--sp-24);
   }
   #wireframe-app .map-tools {
-    padding-bottom: 12px;
+    padding-bottom: var(--sp-16);
   }
   #wireframe-app .filters {
-    gap: 15px;
+    gap: var(--sp-16);
   }
   #wireframe-app .map-frame svg {
     min-height: 0;
   }
   #wireframe-app .map-legend {
-    gap: 12px;
-    font-size: 9px;
+    gap: var(--sp-16);
+    font-size: var(--fs-xs);
   }
   #wireframe-app .map-disclaimer {
     width: 100%;
@@ -1755,56 +1755,56 @@
     position: static;
     border-left: 0;
     border-top: 1px solid #e4e9e2;
-    padding: 20px 0 0;
+    padding: var(--sp-24) 0 0;
   }
   #wireframe-app .panel-empty {
-    margin: 12px 0 0;
+    margin: var(--sp-16) 0 0;
   }
   #wireframe-app .panel-detail {
-    padding: 18px 0 10px;
+    padding: var(--sp-16) 0 var(--sp-8);
   }
   #wireframe-app .panel-action {
-    margin-top: 18px;
+    margin-top: var(--sp-16);
   }
   #wireframe-app .villa-heading {
-    padding: 28px 0 20px;
+    padding: var(--sp-24) 0 var(--sp-24);
   }
   #wireframe-app .villa-heading h2 {
-    font-size: 30px;
+    font-size: var(--fs-xl);
   }
   #wireframe-app .plan-toolbar {
     align-items: center;
     flex-direction: row;
   }
   #wireframe-app .plan-art {
-    padding: 5px;
+    padding: var(--sp-4);
   }
   #wireframe-app .room-card h3 {
-    margin: 18px 0 0;
+    margin: var(--sp-16) 0 0;
   }
   #wireframe-app .room-data {
-    margin-top: 16px;
+    margin-top: var(--sp-16);
   }
   #wireframe-app .summary-heading {
-    padding: 30px 0 22px;
+    padding: var(--sp-40) 0 var(--sp-24);
   }
   #wireframe-app .summary-grid {
-    padding-bottom: 42px;
+    padding-bottom: var(--sp-40);
   }
   #wireframe-app .summary-card {
     padding-top: 0;
   }
   #wireframe-app .summary-lead {
-    padding-bottom: 20px;
+    padding-bottom: var(--sp-24);
   }
   #wireframe-app .summary-lead h3 {
-    font-size: 38px;
+    font-size: var(--fs-3xl);
   }
   #wireframe-app .payment-card {
-    padding-top: 20px;
+    padding-top: var(--sp-24);
   }
   #wireframe-app .price-intro {
-    padding-bottom: 16px;
+    padding-bottom: var(--sp-16);
   }
 }
 #wireframe-app .booking-screen {
@@ -1817,7 +1817,7 @@
   margin: 0 auto;
 }
 #wireframe-app .booking-heading {
-  padding: 42px 0 34px;
+  padding: var(--sp-40) 0 var(--sp-40);
 }
 #wireframe-app .booking-heading h2 {
   margin: 0;
@@ -1829,35 +1829,35 @@
 #wireframe-app .booking-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 270px;
-  gap: 84px;
+  gap: var(--sp-96);
   align-items: start;
-  padding: 4px 0 70px;
+  padding: var(--sp-4) 0 var(--sp-64);
 }
 #wireframe-app .customer-form {
   max-width: 610px;
   display: grid;
-  gap: 22px;
+  gap: var(--sp-24);
 }
 #wireframe-app .field {
   display: grid;
-  gap: 8px;
-  font-size: 12px;
+  gap: var(--sp-8);
+  font-size: var(--fs-xs);
   color: #68756b;
 }
 #wireframe-app .field input {
   width: 100%;
   height: 46px;
-  padding: 0 1px;
+  padding: 0 var(--sp-0);
   border: 0;
   border-bottom: 1px solid #dce3db;
   border-radius: 0;
   background: transparent;
   color: #26342b;
-  font: 400 14px var(--sans);
+  font: 400 var(--fs-sm) var(--sans);
   outline: none;
 }
 #wireframe-app .field input::placeholder {
-  color: #a5aea5;
+  color: #6b7770;
 }
 #wireframe-app .field input:focus {
   border-color: #315e48;
@@ -1868,7 +1868,7 @@
 }
 #wireframe-app .field-error {
   color: #ad554c;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-style: normal;
   line-height: 1.4;
 }
@@ -1876,15 +1876,15 @@
   display: flex;
   align-items: center;
   border-bottom: 1px solid #dce3db;
-  gap: 14px;
+  gap: var(--sp-16);
 }
 #wireframe-app .phone-field:focus-within {
   border-color: #315e48;
   box-shadow: 0 1px 0 #315e48;
 }
 #wireframe-app .phone-field > span {
-  font-size: 13px;
-  color: #7d897f;
+  font-size: var(--fs-sm);
+  color: #5f6b62;
 }
 #wireframe-app .phone-field input {
   border: 0;
@@ -1893,13 +1893,13 @@
 #wireframe-app .terms-check {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--sp-8);
   color: #68756b;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   line-height: 1.6;
 }
 #wireframe-app .terms-check input {
-  margin: 2px 0 0;
+  margin: var(--sp-0) 0 0;
   accent-color: #315e48;
 }
 #wireframe-app .inline-text-button,
@@ -1913,9 +1913,9 @@
   cursor: pointer;
 }
 #wireframe-app .form-error {
-  margin: -8px 0 0;
+  margin: calc(-1 * var(--sp-8)) 0 0;
   color: #ad554c;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   line-height: 1.5;
 }
 #wireframe-app .booking-primary {
@@ -1924,13 +1924,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 0 15px;
+  gap: var(--sp-16);
+  padding: 0 var(--sp-16);
   border: 0;
   border-radius: 2px;
   background: #315e48;
   color: #fff;
-  font: 600 12px var(--sans);
+  font: 600 var(--fs-sm) var(--sans);
   text-align: left;
   cursor: pointer;
   transition:
@@ -1947,117 +1947,117 @@
 }
 #wireframe-app .form-note,
 #wireframe-app .prototype-note {
-  margin: -10px 0 0;
-  color: #929d93;
-  font-size: 10px;
+  margin: calc(-1 * var(--sp-8)) 0 0;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   line-height: 1.55;
 }
 #wireframe-app .booking-aside,
 #wireframe-app .review-payment {
-  padding: 4px 0 0 25px;
+  padding: var(--sp-4) 0 0 var(--sp-24);
   border-left: 1px solid #e4e9e2;
 }
 #wireframe-app .aside-label {
-  font-size: 9px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.14em;
-  color: #929d94;
+  color: #66736a;
   font-weight: 600;
 }
 #wireframe-app .booking-aside h3 {
-  margin: 15px 0 3px;
-  font-size: 24px;
+  margin: var(--sp-16) 0 var(--sp-4);
+  font-size: var(--fs-lg);
   font-weight: 450;
   letter-spacing: -0.045em;
 }
 #wireframe-app .booking-aside > p {
-  margin: 0 0 23px;
-  color: #78847b;
-  font-size: 11px;
+  margin: 0 0 var(--sp-24);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .aside-row {
   min-height: 42px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--sp-16);
   border-bottom: 1px solid #e6ebe4;
-  color: #879188;
-  font-size: 11px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .aside-row b {
   color: #35443a;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 550;
   text-align: right;
 }
 #wireframe-app .review-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 84px;
-  padding: 4px 0 70px;
+  gap: var(--sp-96);
+  padding: var(--sp-4) 0 var(--sp-64);
   align-items: start;
 }
 #wireframe-app .review-main {
   max-width: 610px;
 }
 #wireframe-app .review-section {
-  padding: 0 0 22px;
-  margin: 0 0 24px;
+  padding: 0 0 var(--sp-24);
+  margin: 0 0 var(--sp-24);
   border-bottom: 1px solid #e4e9e2;
 }
 #wireframe-app .review-section .aside-label {
-  margin-bottom: 12px;
+  margin-bottom: var(--sp-16);
 }
 #wireframe-app .review-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: var(--sp-16);
   min-height: 32px;
   color: #4b594f;
-  font-size: 13px;
+  font-size: var(--fs-sm);
 }
 #wireframe-app .review-edit {
-  margin-top: 8px;
-  font-size: 11px;
+  margin-top: var(--sp-8);
+  font-size: var(--fs-xs);
 }
 #wireframe-app .plain-edit {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   white-space: nowrap;
 }
 #wireframe-app .review-payment .aside-label {
-  margin-bottom: 10px;
+  margin-bottom: var(--sp-8);
 }
 #wireframe-app .review-payment .aside-row {
   min-height: 46px;
 }
 #wireframe-app .review-payment .emphasis {
-  margin-top: 5px;
+  margin-top: var(--sp-4);
   border-top: 1px solid #d9e1d8;
   border-bottom: 1px solid #d9e1d8;
   color: #526057;
 }
 #wireframe-app .review-payment .emphasis b {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: #29382f;
 }
 #wireframe-app .payment-note {
-  margin: 13px 0 18px;
-  color: #929d93;
-  font-size: 10px;
+  margin: var(--sp-16) 0 var(--sp-16);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   line-height: 1.55;
 }
 #wireframe-app .review-payment .prototype-note {
-  margin: 11px 0 0;
+  margin: var(--sp-16) 0 0;
 }
 #wireframe-app .state-screen {
   width: min(520px, 100%);
   margin: 0 auto;
-  padding: clamp(70px, 13vh, 130px) 0 70px;
+  padding: clamp(var(--sp-64), 13vh, var(--sp-96)) 0 var(--sp-64);
   text-align: center;
 }
 #wireframe-app .state-screen h2 {
-  margin: 13px 0 10px;
+  margin: var(--sp-16) 0 var(--sp-8);
   font-size: clamp(25px, 3vw, 34px);
   font-weight: 450;
   letter-spacing: -0.05em;
@@ -2065,19 +2065,19 @@
 #wireframe-app .state-screen > p {
   max-width: 410px;
   margin: 0 auto;
-  color: #78847b;
-  font-size: 12px;
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   line-height: 1.7;
 }
 #wireframe-app .state-reference {
-  padding-top: 10px;
+  padding-top: var(--sp-8);
   font-weight: 600;
   color: #39483e !important;
 }
 #wireframe-app .processing-mark {
   width: 42px;
   height: 42px;
-  margin: 0 auto 27px;
+  margin: 0 auto var(--sp-24);
   border: 1px solid #d5dfd5;
   border-radius: 50%;
   display: grid;
@@ -2097,16 +2097,16 @@
   }
 }
 #wireframe-app .demo-outcomes {
-  margin: 34px auto 0;
+  margin: var(--sp-40) auto 0;
   max-width: 350px;
   text-align: left;
   border-top: 1px solid #e3e9e2;
   border-bottom: 1px solid #e3e9e2;
 }
 #wireframe-app .demo-outcomes summary {
-  padding: 13px 0;
+  padding: var(--sp-16) 0;
   color: #526057;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   cursor: pointer;
   list-style: none;
 }
@@ -2124,15 +2124,15 @@
 #wireframe-app .outcome-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 4px 0 14px;
+  gap: var(--sp-8);
+  padding: var(--sp-4) 0 var(--sp-16);
 }
 #wireframe-app .outcome-actions button {
-  padding: 10px 8px;
+  padding: var(--sp-8) var(--sp-8);
   border: 1px solid #dfe6dd;
   background: transparent;
   color: #536157;
-  font: 500 10px var(--sans);
+  font: 500 var(--fs-xs) var(--sans);
   cursor: pointer;
   text-align: left;
 }
@@ -2142,12 +2142,12 @@
 }
 #wireframe-app .text-back {
   display: inline-block;
-  margin: 25px auto 0;
+  margin: var(--sp-24) auto 0;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #718076;
-  font: 500 11px var(--sans);
+  color: #5f6b62;
+  font: 500 var(--fs-xs) var(--sans);
   cursor: pointer;
 }
 #wireframe-app .text-back:hover {
@@ -2156,15 +2156,15 @@
 #wireframe-app .text-back.back-icon {
   width: 36px;
   height: 36px;
-  margin: 24px auto 0;
+  margin: var(--sp-24) auto 0;
   padding: 0;
   display: grid;
   place-items: center;
   border: 1px solid transparent;
   border-radius: 50%;
-  font-size: 22px;
+  font-size: var(--fs-md);
   line-height: 1;
-  color: #718076;
+  color: #5f6b62;
   transition:
     color 0.18s,
     border-color 0.18s,
@@ -2178,22 +2178,22 @@
 #wireframe-app .state-symbol {
   width: 44px;
   height: 44px;
-  margin: 0 auto 25px;
+  margin: 0 auto var(--sp-24);
   border: 1px solid #dfe6dd;
   border-radius: 50%;
   display: grid;
   place-items: center;
   color: #315e48;
-  font: 400 25px var(--sans);
+  font: 400 var(--fs-lg) var(--sans);
 }
 #wireframe-app .state-symbol.pending {
-  color: #9b7940;
+  color: #7a5620;
   border-color: #e8dfcd;
 }
 #wireframe-app .state-symbol.failed {
-  color: #b65c51;
+  color: #a33f36;
   border-color: #ecd9d6;
-  font-size: 29px;
+  font-size: var(--fs-xl);
 }
 #wireframe-app .state-symbol.success {
   color: #315e48;
@@ -2201,27 +2201,27 @@
 }
 #wireframe-app .state-action {
   max-width: 330px;
-  margin: 28px auto 0;
+  margin: var(--sp-24) auto 0;
 }
 #wireframe-app .state-feedback {
-  margin-top: 14px !important;
-  color: #8b6e40 !important;
-  font-size: 11px !important;
+  margin-top: var(--sp-16) !important;
+  color: #7a5620 !important;
+  font-size: 12 !important;
 }
 #wireframe-app .similar-villas {
   display: flex;
   justify-content: center;
-  gap: 9px;
+  gap: var(--sp-8);
   flex-wrap: wrap;
-  margin: 24px 0 2px;
+  margin: var(--sp-24) 0 var(--sp-0);
 }
 #wireframe-app .similar-villas button {
   min-width: 66px;
-  padding: 10px 13px;
+  padding: var(--sp-8) var(--sp-16);
   border: 1px solid #dce4da;
   background: transparent;
   color: #315e48;
-  font: 600 11px var(--sans);
+  font: 600 var(--fs-xs) var(--sans);
   cursor: pointer;
 }
 #wireframe-app .similar-villas button:hover {
@@ -2230,7 +2230,7 @@
 }
 #wireframe-app .confirmation-data {
   max-width: 390px;
-  margin: 26px auto 0;
+  margin: var(--sp-24) auto 0;
   text-align: left;
   border-top: 1px solid #e4e9e2;
 }
@@ -2238,14 +2238,14 @@
   min-height: 44px;
 }
 #wireframe-app .terms-inline {
-  margin: 15px 0 17px;
+  margin: var(--sp-16) 0 var(--sp-16);
   border-top: 1px solid #e5eae3;
   border-bottom: 1px solid #e5eae3;
 }
 #wireframe-app .terms-inline summary {
-  padding: 13px 0;
+  padding: var(--sp-16) 0;
   color: #68756b;
-  font-size: 10px;
+  font-size: var(--fs-xs);
   cursor: pointer;
   list-style: none;
 }
@@ -2260,9 +2260,9 @@
   transform: rotate(45deg);
 }
 #wireframe-app .terms-inline p {
-  margin: 0 0 13px;
-  color: #929d93;
-  font-size: 10px;
+  margin: 0 0 var(--sp-16);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   line-height: 1.55;
 }
 #wireframe-app .booking-link {
@@ -2270,13 +2270,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 13px 0;
+  gap: var(--sp-16);
+  padding: var(--sp-16) 0;
   border: 0;
   border-bottom: 1px solid #bfcbbf;
   background: transparent;
   color: #315e48;
-  font: 600 12px var(--sans);
+  font: 600 var(--fs-sm) var(--sans);
   text-align: left;
   cursor: pointer;
 }
@@ -2286,20 +2286,20 @@
 }
 #wireframe-app .booking-secondary {
   display: inline-block;
-  margin-top: 13px;
-  color: #8a968c;
+  margin-top: var(--sp-16);
+  color: #5f6b62;
   text-decoration: none;
-  font-size: 10px;
+  font-size: var(--fs-xs);
 }
 #wireframe-app .booking-secondary:hover {
   color: #315e48;
 }
 @media (max-width: 900px) {
   #wireframe-app .booking-grid {
-    gap: 42px;
+    gap: var(--sp-40);
   }
   #wireframe-app .review-layout {
-    gap: 42px;
+    gap: var(--sp-40);
     grid-template-columns: minmax(0, 1fr) 300px;
   }
 }
@@ -2311,38 +2311,38 @@
     align-items: center;
   }
   #wireframe-app .booking-heading {
-    padding: 30px 0 23px;
+    padding: var(--sp-40) 0 var(--sp-24);
   }
   #wireframe-app .booking-heading h2 {
-    font-size: 29px;
+    font-size: var(--fs-xl);
   }
   #wireframe-app .booking-grid,
   #wireframe-app .review-layout {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding-bottom: 44px;
+    gap: var(--sp-24);
+    padding-bottom: var(--sp-40);
   }
   #wireframe-app .booking-aside,
   #wireframe-app .review-payment {
     border-left: 0;
     border-top: 1px solid #e4e9e2;
-    padding: 20px 0 0;
+    padding: var(--sp-24) 0 0;
   }
   #wireframe-app .booking-aside h3 {
-    margin-top: 12px;
+    margin-top: var(--sp-16);
   }
   #wireframe-app .customer-form {
-    gap: 20px;
+    gap: var(--sp-24);
   }
   #wireframe-app .review-layout {
-    gap: 24px;
+    gap: var(--sp-24);
   }
   #wireframe-app .review-section {
-    margin-bottom: 20px;
-    padding-bottom: 18px;
+    margin-bottom: var(--sp-24);
+    padding-bottom: var(--sp-16);
   }
   #wireframe-app .state-screen {
-    padding: 70px 0 48px;
+    padding: var(--sp-64) 0 var(--sp-40);
   }
   #wireframe-app .outcome-actions {
     grid-template-columns: 1fr 1fr;
@@ -2380,15 +2380,15 @@
 #wireframe-app #intro .primary {
   min-height: 58px;
   height: 58px;
-  margin-top: 38px;
-  padding: 0 9px 0 27px;
-  gap: 34px;
+  margin-top: var(--sp-40);
+  padding: 0 var(--sp-8) 0 var(--sp-24);
+  gap: var(--sp-40);
   border: 1px solid #214f3d;
   border-radius: 999px;
   background: #214f3d;
   color: #fff;
   box-shadow: 0 8px 22px rgba(33, 79, 61, 0.13);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   letter-spacing: 0.015em;
   transition:
@@ -2409,7 +2409,7 @@
   border-radius: 50%;
   background: #e6eee7;
   color: #214f3d;
-  font-size: 18px;
+  font-size: var(--fs-base);
   transition:
     transform 0.22s ease,
     background 0.22s ease;
@@ -2426,9 +2426,9 @@
   #wireframe-app #intro .primary {
     min-height: 54px;
     height: 54px;
-    margin-top: 27px;
-    padding-left: 23px;
-    gap: 26px;
+    margin-top: var(--sp-24);
+    padding-left: var(--sp-24);
+    gap: var(--sp-24);
   }
   #wireframe-app #intro .primary .arrow-circle {
     width: 38px;
@@ -2444,20 +2444,20 @@
 #wireframe-app .journey-breadcrumbs {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-8);
   flex-wrap: wrap;
-  padding: 15px 0 2px;
-  color: #9aa49b;
-  font-size: 11px;
+  padding: var(--sp-16) 0 var(--sp-0);
+  color: #5f6b62;
+  font-size: var(--fs-xs);
   line-height: 1.4;
 }
 #wireframe-app .journey-breadcrumbs button {
   appearance: none;
   border: 0;
   background: transparent;
-  padding: 2px 0;
-  color: #78867c;
-  font: 500 11px var(--sans);
+  padding: var(--sp-0) 0;
+  color: #5f6b62;
+  font: 500 var(--fs-xs) var(--sans);
   cursor: pointer;
   transition: color 0.18s;
 }
@@ -2470,7 +2470,7 @@
 }
 #wireframe-app .journey-breadcrumbs .crumb-separator {
   color: #c2cbc1;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   user-select: none;
 }
 #wireframe-app .title-with-back > .back-link,
@@ -2480,11 +2480,11 @@
 }
 @media (max-width: 700px) {
   #wireframe-app .journey-breadcrumbs {
-    gap: 7px;
-    padding: 12px 0 0;
-    font-size: 10px;
+    gap: var(--sp-8);
+    padding: var(--sp-16) 0 0;
+    font-size: var(--fs-xs);
   }
   #wireframe-app .journey-breadcrumbs button {
-    font-size: 10px;
+    font-size: var(--fs-xs);
   }
 }

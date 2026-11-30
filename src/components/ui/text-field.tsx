@@ -2,6 +2,9 @@
 
 import { useId, type ComponentPropsWithoutRef } from "react";
 
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
 import { cn } from "@/lib/cn";
 
 export type TextFieldProps = Omit<ComponentPropsWithoutRef<"input">, "id"> & {
@@ -30,7 +33,7 @@ export function TextField({
 
   return (
     <div className={cn("sg-field", containerClassName)}>
-      <label className="sg-field__label" htmlFor={inputId}>
+      <Label className="sg-field__label" htmlFor={inputId}>
         {label}
         {required ? (
           <span aria-hidden="true" className="sg-muted">
@@ -38,8 +41,8 @@ export function TextField({
             *
           </span>
         ) : null}
-      </label>
-      <input
+      </Label>
+      <Input
         {...props}
         id={inputId}
         className={cn("sg-input", className)}

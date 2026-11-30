@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
+
 import { FlowFooter } from "@/components/site-footer";
 import { FlowHeader } from "@/components/flow/flow-chrome";
 
@@ -27,10 +29,12 @@ export default function HomePage() {
                 Find a place <br />
                 to feel <em>at home.</em>
               </h1>
-              <Link className="sg-cta primary landing-cta" href="/plots">
-                <span>Get started</span>
-                <span aria-hidden="true">→</span>
-              </Link>
+              <Button asChild className="sg-cta primary landing-cta">
+                <Link href="/plots">
+                  <span>Get started</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </Button>
             </div>
 
             <div className="landing-art">

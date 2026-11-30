@@ -3,14 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { Card } from "@/components/ui/card";
+
 import { FlowPageHead } from "./flow-chrome";
-import {
-  FLOW_STEPS,
-  flowCrumbs,
-  formatRupees,
-  getDemoPlotPricing,
-  type Plot,
-} from "./flow-data";
+import { FLOW_STEPS, flowCrumbs, formatRupees, getDemoPlotPricing, type Plot } from "./flow-data";
 import { makeReference, useFlow } from "./flow-provider";
 import { FlowShell } from "./flow-shell";
 
@@ -37,7 +33,7 @@ export function PaymentPage({ plot }: { plot: Plot }) {
       />
 
       <div className="flow-state-page flow-payment-page">
-        <div className="state-screen">
+        <Card className="state-screen">
           <div className="processing-mark" aria-hidden="true">
             <span />
           </div>
@@ -74,7 +70,7 @@ export function PaymentPage({ plot }: { plot: Plot }) {
           >
             ←
           </Link>
-        </div>
+        </Card>
       </div>
     </FlowShell>
   );

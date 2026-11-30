@@ -44,8 +44,9 @@ describe("PlotPicker", () => {
     fireEvent.click(plotThree);
 
     expect(screen.getByRole("heading", { level: 2, name: "Plot 3" })).toBeInTheDocument();
-    expect(screen.getByText("7,013 sq.ft")).toBeInTheDocument();
-    expect(screen.getByText("₹48,30,000")).toBeInTheDocument();
+    expect(screen.getByText("11.50 cents")).toBeInTheDocument();
+    expect(screen.getByText("₹6,50,000")).toBeInTheDocument();
+    expect(screen.getByText("₹74,75,000")).toBeInTheDocument();
     expect(screen.queryByText(/view floor plan/i)).not.toBeInTheDocument();
 
     const action = screen.getByRole("link", { name: /view summary/i });

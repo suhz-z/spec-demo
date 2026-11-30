@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type {
-  CSSProperties,
-  PointerEvent as ReactPointerEvent,
-  WheelEvent as ReactWheelEvent,
-} from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import type { SitePlot } from "@/components/inventory/asset-site-plan";
 
 import { FlowPageHead } from "./flow-chrome";
@@ -58,11 +56,19 @@ export function SummaryPage({ plot }: { plot: Plot }) {
     return () => document.removeEventListener("fullscreenchange", syncFullscreen);
   }, []);
 
-  const handleWheelZoom = (event: ReactWheelEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const zoomDelta = event.deltaY < 0 ? 0.1 : -0.1;
-    setZoomScale((scale) => Math.min(2.5, Math.max(0.8, scale + zoomDelta)));
-  };
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    // A native listener is needed because React's wheel listener is passive,
+    // so preventDefault there cannot stop the surrounding grid from scrolling.
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const zoomDelta = event.deltaY < 0 ? 0.1 : -0.1;
+      setZoomScale((scale) => Math.min(2.5, Math.max(0.8, scale + zoomDelta)));
+    };
+    map.addEventListener("wheel", handleWheel, { passive: false });
+    return () => map.removeEventListener("wheel", handleWheel);
+  }, []);
 
   const toggleFullscreen = async () => {
     try {
@@ -120,7 +126,10 @@ export function SummaryPage({ plot }: { plot: Plot }) {
       />
 
       <div className="flow-summary-grid">
-        <section className="flow-summary-card" aria-label="Selected plot details">
+        <Card className="flow-summary-card" aria-label="Selected plot details">
+          <div className="flow-plan-toolbar">
+            <span className="flow-plan-summary">{`Plot ${selectedPlot.id} · site plan`}</span>
+          </div>
           <div
             ref={mapRef}
             className={`flow-summary-plan${isDragging ? " flow-summary-plan--dragging" : ""}`}
@@ -129,7 +138,6 @@ export function SummaryPage({ plot }: { plot: Plot }) {
             onPointerMove={handlePanMove}
             onPointerUp={handlePanEnd}
             onPointerCancel={handlePanEnd}
-            onWheel={handleWheelZoom}
             onClickCapture={(event) => {
               if (!didDragRef.current) return;
               event.preventDefault();
@@ -169,11 +177,10 @@ export function SummaryPage({ plot }: { plot: Plot }) {
               </button>
             </div>
           </div>
-        </section>
+        </Card>
 
-        <aside className="flow-payment-card">
+        <Card className="flow-payment-card">
           <div className="price-intro">
-            <span>{`PLOT ${selectedPlot.id} PRICE`}</span>
             <div className="price-title-row">
               <strong>{formatRupees(pricing.propertyPrice)}</strong>
             </div>
@@ -210,19 +217,12 @@ export function SummaryPage({ plot }: { plot: Plot }) {
             <span>Final payable amount</span>
             <b>{formatRupees(pricing.totalPayable)}</b>
           </div>
-          <details className="terms-inline">
-            <summary>
-              Payment and cancellation terms <span aria-hidden="true">＋</span>
-            </summary>
-            <p>
-              The payment schedule and cancellation policy are shared by Spectra Gardens before any
-              payment.
-            </p>
-          </details>
-          <Link className="sg-cta booking-primary" href={`/plots/${selectedPlot.id}/details`}>
-            Proceed to booking <span aria-hidden="true">↗</span>
-          </Link>
-        </aside>
+          <Button asChild className="sg-cta booking-primary">
+            <Link href={`/plots/${selectedPlot.id}/details`}>
+              Proceed to booking <span aria-hidden="true">↗</span>
+            </Link>
+          </Button>
+        </Card>
       </div>
     </FlowShell>
   );

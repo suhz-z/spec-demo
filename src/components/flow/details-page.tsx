@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
 import { AssetSitePlan } from "@/components/inventory/asset-site-plan";
 
 import {
@@ -15,14 +18,7 @@ import {
   SelectionWave,
 } from "./checkout-art";
 import { FlowPageHead } from "./flow-chrome";
-import {
-  FLOW_STEPS,
-  flowCrumbs,
-  formatRupees,
-  formatSqFt,
-  getDemoPlotPricing,
-  type Plot,
-} from "./flow-data";
+import { FLOW_STEPS, flowCrumbs, getShowcasePricing, type Plot } from "./flow-data";
 import { useFlow } from "./flow-provider";
 import { FlowShell } from "./flow-shell";
 
@@ -49,7 +45,7 @@ function validateField(field: "name" | "mobile" | "email", value: string): strin
 export function DetailsPage({ plot }: { plot: Plot }) {
   const router = useRouter();
   const { hydrated, customer, acceptedTerms, saveCustomer } = useFlow();
-  const pricing = getDemoPlotPricing(plot.id);
+  const pricing = getShowcasePricing();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState("");
@@ -115,7 +111,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
       />
 
       <div className="checkout-grid details-checkout-grid">
-        <form className="checkout-form" noValidate onSubmit={submit}>
+        <form className="checkout-form details-form-card" noValidate onSubmit={submit}>
           <div className="checkout-field">
             <label htmlFor="details-name">Full name</label>
             <div className="checkout-input">
@@ -125,7 +121,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
                 className="checkout-control"
                 type="text"
                 autoComplete="name"
-                placeholder="Enter your name"
+                placeholder="As on your ID"
                 value={values.name}
                 aria-invalid={Boolean(fieldErrors.name)}
                 aria-describedby={fieldErrors.name ? "details-name-error" : undefined}
@@ -154,7 +150,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
                 inputMode="numeric"
                 autoComplete="tel-national"
                 maxLength={10}
-                placeholder="Enter mobile number"
+                placeholder="10-digit number"
                 value={values.mobile}
                 aria-invalid={Boolean(fieldErrors.mobile)}
                 aria-describedby={fieldErrors.mobile ? "details-mobile-error" : undefined}
@@ -178,7 +174,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
                 className="checkout-control"
                 type="email"
                 autoComplete="email"
-                placeholder="name@example.com"
+                placeholder="you@example.com"
                 value={values.email}
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? "details-email-error" : undefined}
@@ -214,21 +210,20 @@ export function DetailsPage({ plot }: { plot: Plot }) {
             </p>
           ) : null}
 
-          <button className="sg-cta checkout-submit" type="submit">
+          <Button className="sg-cta checkout-submit" type="submit">
             Review payment
             <ArrowRightIcon />
-          </button>
+          </Button>
         </form>
 
-        <aside className="selection-card" aria-label="Your selection">
-          <span className="checkout-eyebrow">YOUR SELECTION</span>
-          <div className="selection-head">
-            <div>
-              <h2>Plot {plot.id}</h2>
-              <p>
-                {plot.area} <span aria-hidden="true">•</span> {formatSqFt(plot.areaSqFt)}
-              </p>
-            </div>
+        <Card className="selection-card details-selection-card" aria-label="Selected plot">
+          <div className="selection-card-head">
+            <span className="checkout-eyebrow">Selected plot</span>
+            <Link className="checkout-edit" href="/plots">
+              Change
+            </Link>
+          </div>
+          <div className="selection-map-frame">
             <AssetSitePlan
               readOnly
               selectedOnly
@@ -239,24 +234,23 @@ export function DetailsPage({ plot }: { plot: Plot }) {
               onPlots={() => {}}
             />
           </div>
+          <h2 className="selection-title">{plot.name}</h2>
           <div className="selection-rows">
             <div className="selection-row">
-              <span>Property price</span>
-              <b>{formatRupees(pricing.propertyPrice)}</b>
+              <span>Area</span>
+              <b>{pricing.areaLabel}</b>
             </div>
             <div className="selection-row">
-              <span>Pay now</span>
-              <b>{formatRupees(pricing.bookingAdvance)}</b>
+              <span>Rate per cent</span>
+              <b>{pricing.rateLabel}</b>
             </div>
-            <div className="selection-row">
-              <span>Availability</span>
-              <b>
-              <span className="status available">Enquiries open</span>
-              </b>
+            <div className="selection-row selection-row--total">
+              <span>Total value</span>
+              <b>{pricing.totalLabel}</b>
             </div>
           </div>
           <SelectionWave />
-        </aside>
+        </Card>
       </div>
     </FlowShell>
   );

@@ -23,12 +23,7 @@ export const SITE = {
 export const PLOT_AREA_SQFT = Math.round(SITE.plotAreaCent * SQFT_PER_CENT);
 
 const DEMO_PLOT_PRICES = [
-  4_500_000,
-  4_650_000,
-  4_830_000,
-  4_980_000,
-  5_100_000,
-  5_300_000,
+  4_500_000, 4_650_000, 4_830_000, 4_980_000, 5_100_000, 5_300_000,
 ] as const;
 
 export function getDemoPlotPricing(plotId: string) {
@@ -48,6 +43,22 @@ export function getDemoPlotPricing(plotId: string) {
 
 export function formatRupees(amount: number): string {
   return `₹${amount.toLocaleString("en-IN")}`;
+}
+
+/**
+ * Display-only figures used in the plot-detail mockup. The source survey has no
+ * rate, so these are sample values and must never be used as a real quote.
+ */
+export const SHOWCASE_PLOT_AREA = "11.50 cents";
+export const SHOWCASE_RATE_PER_CENT = 650_000;
+export const SHOWCASE_TOTAL_VALUE = SHOWCASE_RATE_PER_CENT * 11.5;
+
+export function getShowcasePricing() {
+  return {
+    areaLabel: SHOWCASE_PLOT_AREA,
+    rateLabel: formatRupees(SHOWCASE_RATE_PER_CENT),
+    totalLabel: formatRupees(SHOWCASE_TOTAL_VALUE),
+  };
 }
 
 export type Plot = {

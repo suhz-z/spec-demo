@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { useState } from "react";
 
 import { FlowPageHead } from "./flow-chrome";
@@ -28,7 +30,7 @@ export function PaymentPendingPage({ plot }: { plot: Plot }) {
       />
 
       <div className="flow-state-page">
-        <div className="state-screen">
+        <Card className="state-screen">
           <div className="state-symbol pending" aria-hidden="true">
             ◷
           </div>
@@ -38,17 +40,13 @@ export function PaymentPendingPage({ plot }: { plot: Plot }) {
           <p className="state-reference">
             Plot {plot.id} · Amount due {formatRupees(pricing.bookingAdvance)}
           </p>
-          <button
+          <Button
             type="button"
             className="booking-primary state-action"
-            onClick={() =>
-              setFeedback(
-                "Status updates are unavailable right now.",
-              )
-            }
+            onClick={() => setFeedback("Status updates are unavailable right now.")}
           >
             Check status
-          </button>
+          </Button>
           {feedback ? (
             <p className="state-feedback" role="status">
               {feedback}
@@ -62,7 +60,7 @@ export function PaymentPendingPage({ plot }: { plot: Plot }) {
               Choose another plot
             </Link>
           </div>
-        </div>
+        </Card>
       </div>
     </FlowShell>
   );
@@ -81,7 +79,7 @@ export function PaymentFailedPage({ plot }: { plot: Plot }) {
       />
 
       <div className="flow-state-page">
-        <div className="state-screen">
+        <Card className="state-screen">
           <div className="state-symbol failed" aria-hidden="true">
             ×
           </div>
@@ -93,9 +91,11 @@ export function PaymentFailedPage({ plot }: { plot: Plot }) {
           <p className="state-reference">
             Plot {plot.id} · Amount due {formatRupees(pricing.bookingAdvance)}
           </p>
-          <Link className="booking-primary state-action" href={`/plots/${plot.id}/payment`}>
-            Try payment again <span aria-hidden="true">↗</span>
-          </Link>
+          <Button asChild className="booking-primary state-action">
+            <Link href={`/plots/${plot.id}/payment`}>
+              Try payment again <span aria-hidden="true">↗</span>
+            </Link>
+          </Button>
           <div className="flow-state-links">
             <Link className="text-back" href={`/plots/${plot.id}/review`}>
               Back to review
@@ -104,7 +104,7 @@ export function PaymentFailedPage({ plot }: { plot: Plot }) {
               Choose another plot
             </Link>
           </div>
-        </div>
+        </Card>
       </div>
     </FlowShell>
   );
@@ -123,15 +123,13 @@ export function PlotTakenPage({ plot }: { plot: Plot }) {
       />
 
       <div className="flow-state-page">
-        <div className="state-screen">
+        <Card className="state-screen">
           <div className="state-symbol pending" aria-hidden="true">
             !
           </div>
           <div className="aside-label">PLOT UNAVAILABLE</div>
           <h2>Plot {plot.id} is no longer available</h2>
-          <p>
-            Availability changed before payment completed. Choose another plot to continue.
-          </p>
+          <p>Availability changed before payment completed. Choose another plot to continue.</p>
           <div className="similar-villas" aria-label="Other plots">
             {alternatives.map((alternative) => (
               <Link key={alternative.id} href={`/plots/${alternative.id}`}>
@@ -139,15 +137,17 @@ export function PlotTakenPage({ plot }: { plot: Plot }) {
               </Link>
             ))}
           </div>
-          <Link className="booking-primary state-action" href="/plots">
-            Back to the site plan <span aria-hidden="true">↗</span>
-          </Link>
+          <Button asChild className="booking-primary state-action">
+            <Link href="/plots">
+              Back to the site plan <span aria-hidden="true">↗</span>
+            </Link>
+          </Button>
           <div className="flow-state-links">
             <Link className="text-back" href={`/plots/${plot.id}/payment`}>
               Back to payment
             </Link>
           </div>
-        </div>
+        </Card>
       </div>
     </FlowShell>
   );
