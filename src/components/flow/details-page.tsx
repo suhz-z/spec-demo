@@ -42,7 +42,14 @@ function validateField(field: "name" | "mobile" | "email", value: string): strin
   return undefined;
 }
 
-export function DetailsPage({ plot }: { plot: Plot }) {
+export function DetailsPage({
+  plot,
+  initialCustomer,
+}: {
+  plot: Plot;
+  /** Verified account identity used as a starting point for the form. */
+  initialCustomer?: { name: string; email: string } | null;
+}) {
   const router = useRouter();
   const { hydrated, customer, acceptedTerms, saveCustomer } = useFlow();
   const pricing = getShowcasePricing();
@@ -51,9 +58,9 @@ export function DetailsPage({ plot }: { plot: Plot }) {
   const [formError, setFormError] = useState("");
 
   const values: Draft = draft ?? {
-    name: hydrated ? (customer?.name ?? "") : "",
+    name: hydrated ? (customer?.name ?? initialCustomer?.name ?? "") : "",
     mobile: hydrated ? (customer?.mobile ?? "") : "",
-    email: hydrated ? (customer?.email ?? "") : "",
+    email: hydrated ? (customer?.email ?? initialCustomer?.email ?? "") : "",
     accepted: hydrated ? acceptedTerms : false,
   };
 
@@ -113,7 +120,13 @@ export function DetailsPage({ plot }: { plot: Plot }) {
       <div className="checkout-grid details-checkout-grid">
         <form className="checkout-form details-form-card" noValidate onSubmit={submit}>
           <div className="checkout-field">
-            <label htmlFor="details-name">Full name</label>
+            <label htmlFor="details-name">
+              Full name
+              <span aria-hidden="true" className="sg-field__required">
+                {" "}
+                *
+              </span>
+            </label>
             <div className="checkout-input">
               <PersonIcon />
               <input
@@ -122,6 +135,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
                 type="text"
                 autoComplete="name"
                 placeholder="As on your ID"
+                required
                 value={values.name}
                 aria-invalid={Boolean(fieldErrors.name)}
                 aria-describedby={fieldErrors.name ? "details-name-error" : undefined}
@@ -137,7 +151,13 @@ export function DetailsPage({ plot }: { plot: Plot }) {
           </div>
 
           <div className="checkout-field">
-            <label htmlFor="details-mobile">Mobile number</label>
+            <label htmlFor="details-mobile">
+              Mobile number
+              <span aria-hidden="true" className="sg-field__required">
+                {" "}
+                *
+              </span>
+            </label>
             <div className="checkout-phone">
               <span className="checkout-country">
                 +91
@@ -151,6 +171,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
                 autoComplete="tel-national"
                 maxLength={10}
                 placeholder="10-digit number"
+                required
                 value={values.mobile}
                 aria-invalid={Boolean(fieldErrors.mobile)}
                 aria-describedby={fieldErrors.mobile ? "details-mobile-error" : undefined}
@@ -166,7 +187,13 @@ export function DetailsPage({ plot }: { plot: Plot }) {
           </div>
 
           <div className="checkout-field">
-            <label htmlFor="details-email">Email address</label>
+            <label htmlFor="details-email">
+              Email address
+              <span aria-hidden="true" className="sg-field__required">
+                {" "}
+                *
+              </span>
+            </label>
             <div className="checkout-input">
               <MailIcon />
               <input
@@ -175,6 +202,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
                 type="email"
                 autoComplete="email"
                 placeholder="you@example.com"
+                required
                 value={values.email}
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? "details-email-error" : undefined}
@@ -192,6 +220,7 @@ export function DetailsPage({ plot }: { plot: Plot }) {
           <label className="checkout-terms">
             <input
               type="checkbox"
+              required
               checked={values.accepted}
               onChange={(event) => update({ accepted: event.target.checked })}
             />
@@ -200,7 +229,10 @@ export function DetailsPage({ plot }: { plot: Plot }) {
               <Link className="inline-text-link" href={`/plots/${plot.id}/summary`}>
                 booking terms and conditions
               </Link>
-              .
+              .{" "}
+              <span aria-hidden="true" className="sg-field__required">
+                *
+              </span>
             </span>
           </label>
 

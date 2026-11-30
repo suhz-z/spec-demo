@@ -31,9 +31,12 @@ export default async function PlotFlowPage({ params }: PlotFlowPageProps) {
   if (key === "") redirect(`/plots/${plotId}/summary`);
   if (!isFlowStepKey(key)) notFound();
   if (key === "floor-plan" && !plot.hasFloorPlan) notFound();
-  if (ACCOUNT_REQUIRED_FLOW_STEPS.has(key)) {
-    await requireCustomerPage(`/plots/${plotId}/${key}`);
-  }
+  const customer = ACCOUNT_REQUIRED_FLOW_STEPS.has(key)
+    ? await requireCustomerPage(`/plots/${plotId}/${key}`)
+    : null;
+  // Only the fields the account actually holds are used as form defaults;
+  // everything else (such as the mobile number) stays for the buyer to enter.
+  const initialCustomer = customer ? { name: customer.name, email: customer.email } : null;
 
-  return <FlowRoutePage plot={plot} step={key} />;
+  return <FlowRoutePage plot={plot} step={key} initialCustomer={initialCustomer} />;
 }

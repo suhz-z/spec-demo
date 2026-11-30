@@ -100,7 +100,7 @@ function setReference(reference: string) {
   write({ ...getSnapshot(), reference });
 }
 
-function resetFlow() {
+export function resetFlow() {
   write(EMPTY_STATE);
 }
 
