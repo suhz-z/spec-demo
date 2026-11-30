@@ -45,6 +45,20 @@ beforeEach(() => {
 });
 
 describe("DetailsPage", () => {
+  it("marks every customer field as required", () => {
+    render(
+      <FlowProvider>
+        <DetailsPage plot={plot3} />
+      </FlowProvider>,
+    );
+
+    expect(screen.getAllByText("*")).toHaveLength(4);
+    expect(screen.getByLabelText("Full name")).toBeRequired();
+    expect(screen.getByLabelText("Mobile number")).toBeRequired();
+    expect(screen.getByLabelText("Email address")).toBeRequired();
+    expect(screen.getByRole("checkbox")).toBeRequired();
+  });
+
   it("prefills name and email from the signed-in account", () => {
     render(
       <FlowProvider>

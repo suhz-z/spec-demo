@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
+import { navigateTo } from "@/lib/navigation";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
 
@@ -63,7 +63,6 @@ function validateField(
 }
 
 export function AuthForm({ mode, next }: AuthFormProps) {
-  const router = useRouter();
   const isSignUp = mode === "signup";
   const [values, setValues] = useState<FormValues>({ fullName: "", email: "", password: "" });
   const [dirty, setDirty] = useState<Record<FieldName, boolean>>({
@@ -133,8 +132,12 @@ export function AuthForm({ mode, next }: AuthFormProps) {
         }
         return;
       }
-      router.push(next);
-      router.refresh();
+      // Full navigation is intentional. The session cookie was just set by the
+      // fetch response, but the client router can still hold the anonymous
+      // redirect to the login page for `next` (the guest arrived via the flow
+      // gate). A hard load forces a fresh server render with the new cookie
+      // instead of replaying a cached redirect or racing a refresh.
+      navigateTo(next);
     } catch {
       setFormError("We could not reach the server. Check your connection and try again.");
     } finally {
