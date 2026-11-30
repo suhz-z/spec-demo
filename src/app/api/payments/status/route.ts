@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { createLogger } from "@/lib/logger";
+import { requireApiCustomer } from "@/modules/auth/guards.server";
 import { getPaymentStatus, paymentReferenceQuerySchema } from "@/modules/payments/payment-domain";
 import { paymentRepository } from "@/modules/payments/payment-repository.server";
 import { getSessionHash } from "@/modules/bookings/session.server";
@@ -14,6 +15,8 @@ function json(body: unknown, status = 200) {
 }
 
 export async function GET(request: NextRequest) {
+  const authError = requireApiCustomer(request);
+  if (authError) return authError;
   const sessionIdHash = getSessionHash(request);
   if (!sessionIdHash) return json({ error: "not_found" }, 404);
 

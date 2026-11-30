@@ -29,7 +29,7 @@
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 15px/1.55 var(--sans);
+  font: 14px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 #wireframe-app button {
@@ -143,10 +143,10 @@
   background: var(--green);
 }
 #wireframe-app h1 {
-  font-size: clamp(52px, 6.2vw, 88px);
+  font-size: 48px;
   line-height: 0.99;
   letter-spacing: -0.065em;
-  font-weight: 500;
+  font-weight: 400;
   margin: var(--sp-24) 0 var(--sp-24);
   max-width: 650px;
 }
@@ -162,12 +162,12 @@
   background: var(--green);
   color: #fff;
   padding: 0 var(--sp-8) 0 var(--sp-24);
-  height: 58px;
+  height: 44px;
   border-radius: 4px;
   display: inline-flex;
   align-items: center;
   gap: var(--sp-40);
-  font-weight: 600;
+  font-weight: 500;
   font-size: var(--fs-sm);
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -232,7 +232,7 @@
   font-weight: 600;
 }
 #wireframe-app .flow-header {
-  height: 76px;
+  height: 56px;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
@@ -1044,7 +1044,7 @@
     gap: var(--sp-16);
   }
   #wireframe-app .flow-header {
-    height: 65px;
+    height: 56px;
   }
   #wireframe-app .flow-meta {
     font-size: var(--fs-xs);
@@ -1147,8 +1147,8 @@
   letter-spacing: 0.22em;
 }
 #wireframe-app .flow-header {
-  height: 76px;
-  border-bottom: 1px solid #e7ebe5;
+  height: 56px;
+  border-bottom: 1px solid #d8ded7;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -1692,7 +1692,7 @@
     width: calc(100% - 36px);
   }
   #wireframe-app .flow-header {
-    height: 66px;
+    height: 56px;
     grid-template-columns: 1fr auto;
     gap: var(--sp-8);
   }
@@ -1919,7 +1919,7 @@
   line-height: 1.5;
 }
 #wireframe-app .booking-primary {
-  min-height: 48px;
+  min-height: 44px;
   width: 100%;
   display: flex;
   align-items: center;
@@ -1930,7 +1930,7 @@
   border-radius: 2px;
   background: #315e48;
   color: #fff;
-  font: 600 var(--fs-sm) var(--sans);
+  font: 500 var(--fs-sm) var(--sans);
   text-align: left;
   cursor: pointer;
   transition:
@@ -2104,6 +2104,11 @@
   border-bottom: 1px solid #e3e9e2;
 }
 #wireframe-app .demo-outcomes summary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
   padding: var(--sp-16) 0;
   color: #526057;
   font-size: var(--fs-xs);
@@ -2115,8 +2120,10 @@
 }
 #wireframe-app .demo-outcomes summary:after {
   content: "+";
-  float: right;
+  flex: 0 0 auto;
   color: #315e48;
+  font-size: var(--fs-md);
+  line-height: 1;
 }
 #wireframe-app .demo-outcomes[open] summary:after {
   content: "−";
@@ -2128,7 +2135,8 @@
   padding: var(--sp-4) 0 var(--sp-16);
 }
 #wireframe-app .outcome-actions button {
-  padding: var(--sp-8) var(--sp-8);
+  min-height: 42px;
+  padding: 0 var(--sp-8);
   border: 1px solid #dfe6dd;
   background: transparent;
   color: #536157;
@@ -2206,7 +2214,7 @@
 #wireframe-app .state-feedback {
   margin-top: var(--sp-16) !important;
   color: #7a5620 !important;
-  font-size: 12 !important;
+  font-size: var(--fs-sm) !important;
 }
 #wireframe-app .similar-villas {
   display: flex;

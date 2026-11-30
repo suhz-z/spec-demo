@@ -41,10 +41,10 @@ export default function HomePage() {
               <figure className="landing-plan-frame">
                 <Image
                   className="landing-plan-image"
-                  src="/spectra-ground-floor-plan-preview.png"
-                  alt="Indicative ground-floor layout of a Spectra Gardens villa"
-                  width={1000}
-                  height={700}
+                  src="/moolaparambu-site-plan-preview.png"
+                  alt="Moolaparambu site plan showing six 16.10 cent plots and the internal road"
+                  width={1110}
+                  height={1290}
                   priority
                   unoptimized
                 />

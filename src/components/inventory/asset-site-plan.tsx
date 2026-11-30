@@ -115,6 +115,12 @@ export function AssetSitePlan({
 
         const svg = parsed.documentElement;
         sanitize(svg);
+        // Interactive plans have no labelled wrapper figure, so give the SVG
+        // itself the supplied name. Read-only figures keep their host label.
+        if (label && !readOnly) {
+          svg.removeAttribute("aria-labelledby");
+          svg.setAttribute("aria-label", label);
+        }
         if (readOnly) {
           svg.setAttribute("aria-hidden", "true");
           svg.querySelectorAll("[data-plot]").forEach((group) => {
@@ -127,6 +133,12 @@ export function AssetSitePlan({
         plotsRef.current = plots;
         container.replaceChildren(svg);
         callbacks.current.onPlots(plots);
+
+        if (fitContainer) {
+          // Top-align the whole plan: zooming grows downward and panning is
+          // vertical only, so the view must not be centred in the viewport.
+          svg.setAttribute("preserveAspectRatio", "xMidYMin meet");
+        }
 
         if (selectedOnly) {
           const selectedGroup = Array.from(svg.querySelectorAll<SVGGElement>("[data-plot]")).find(
@@ -216,7 +228,7 @@ export function AssetSitePlan({
       cancelled = true;
       detachListeners?.();
     };
-  }, [layoutPlotId, readOnly, selectedOnly, zoomToSelected]);
+  }, [fitContainer, layoutPlotId, label, readOnly, selectedOnly, zoomToSelected]);
 
   useEffect(() => {
     const container = hostRef.current;

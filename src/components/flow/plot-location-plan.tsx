@@ -6,9 +6,9 @@ import type { SitePlot } from "@/components/inventory/asset-site-plan";
 const ignore = () => {};
 
 /**
- * Static site-plan figure for the summary screen. The selected plot is
- * highlighted and zoomed in the same source SVG as the plot picker, retaining
- * nearby site-plan context around the exact parcel they chose.
+ * Site-plan figure for the summary screen. The whole plan fits the viewport on
+ * load with the selected parcel highlighted; visitors zoom in with the map
+ * controls and then pan vertically to see the rest of it.
  */
 export function PlotLocationPlan({
   plotId,

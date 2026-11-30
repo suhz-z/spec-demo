@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDb } from "@/db/client";
 import { bookings, holds, villas } from "@/db/schema";
 import { getServerEnv } from "@/lib/env";
+import { requireApiCustomer } from "@/modules/auth/guards.server";
 import { buyerDetailsInputSchema } from "@/modules/bookings/hold-domain";
 import { getSessionHash, hasSameOrigin } from "@/modules/bookings/session.server";
 
@@ -16,6 +17,8 @@ function json(body: unknown, status = 200) {
 
 export async function POST(request: NextRequest) {
   if (!hasSameOrigin(request)) return json({ error: "invalid_origin" }, 403);
+  const authError = requireApiCustomer(request);
+  if (authError) return authError;
   const sessionIdHash = getSessionHash(request);
   if (!sessionIdHash) return json({ error: "hold_unavailable" }, 409);
 

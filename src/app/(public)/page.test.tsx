@@ -12,15 +12,15 @@ vi.mock("next/link", () => ({
 }));
 
 describe("HomePage", () => {
-  it("shows a generic floor plan and leads into the site plan", () => {
+  it("shows the Moolaparambu site plan and leads into the plots", () => {
     render(<HomePage />);
 
     expect(
       screen.getByRole("heading", { level: 1, name: /find a place to feel at home/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: /indicative ground-floor layout/i })).toHaveAttribute(
+    expect(screen.getByRole("img", { name: /moolaparambu site plan/i })).toHaveAttribute(
       "src",
-      "/spectra-ground-floor-plan-preview.png",
+      "/moolaparambu-site-plan-preview.png",
     );
     expect(screen.getByText(/indicative floor plan/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /get started/i })).toHaveAttribute("href", "/plots");

@@ -165,6 +165,24 @@ export const staffProfiles = pgTable(
   (table) => [uniqueIndex("staff_profiles_auth_user_unique").on(table.authUserId)],
 );
 
+/**
+ * Customer accounts used to enter the booking journey. These are deliberately
+ * separate from staff Supabase Auth accounts and from the signed guest-session
+ * cookie that owns an individual hold.
+ */
+export const users = pgTable(
+  "users",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    email: varchar("email", { length: 320 }).notNull(),
+    passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+    fullName: varchar("full_name", { length: 160 }).notNull(),
+    active: boolean("active").notNull().default(true),
+    ...timestamps,
+  },
+  (table) => [uniqueIndex("users_email_unique").on(table.email)],
+);
+
 export const priceSettings = pgTable(
   "price_settings",
   {

@@ -36,7 +36,7 @@ export function TextField({
       <Label className="sg-field__label" htmlFor={inputId}>
         {label}
         {required ? (
-          <span aria-hidden="true" className="sg-muted">
+          <span aria-hidden="true" className="sg-field__required">
             {" "}
             *
           </span>

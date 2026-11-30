@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 import { getServerEnv } from "@/lib/env";
+import { requireApiCustomer } from "@/modules/auth/guards.server";
 import { createHold, createHoldInputSchema } from "@/modules/bookings/hold-domain";
 import { holdRepository } from "@/modules/bookings/hold-repository.server";
 import { getOrCreateGuestSession, hasSameOrigin } from "@/modules/bookings/session.server";
@@ -13,6 +14,8 @@ function json(body: unknown, status = 200) {
 
 export async function POST(request: NextRequest) {
   if (!hasSameOrigin(request)) return json({ error: "invalid_origin" }, 403);
+  const authError = requireApiCustomer(request);
+  if (authError) return authError;
 
   let body: unknown;
   try {

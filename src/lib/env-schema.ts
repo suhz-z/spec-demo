@@ -57,6 +57,8 @@ export const serverEnvSchema = z
     CRON_SECRET: z.string().min(16).optional(),
     /** Signs guest-session cookies so browsers cannot choose their own session identity. */
     GUEST_SESSION_SECRET: z.string().min(16).optional(),
+    /** Signs customer sign-in cookies; independent of the guest hold session. */
+    AUTH_SESSION_SECRET: z.string().min(16).optional(),
     NOTIFICATION_PROVIDER: z.enum(["disabled", "sandbox"]).default("disabled"),
 
     HOLD_DURATION_SECONDS: z.coerce.number().int().min(60).max(3600).default(600),
@@ -94,6 +96,7 @@ export const serverEnvSchema = z
     if (environment.APP_ENV === "production") {
       const requiredSecrets = [
         "GUEST_SESSION_SECRET",
+        "AUTH_SESSION_SECRET",
         "PAYMENT_SANDBOX_SECRET",
         "PAYMENT_WEBHOOK_SECRET",
         "OUTBOX_WORKER_SECRET",

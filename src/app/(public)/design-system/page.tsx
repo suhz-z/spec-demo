@@ -35,11 +35,7 @@ export default function DesignSystemPage() {
     <Container>
       <section className="sg-section" aria-labelledby="design-title">
         <p className="sg-kicker">Internal reference</p>
-        <h1
-          className="sg-hero__title"
-          id="design-title"
-          style={{ fontSize: "clamp(42px, 5vw, 64px)" }}
-        >
+        <h1 className="sg-hero__title" id="design-title" style={{ fontSize: "40px" }}>
           Design <em>foundation.</em>
         </h1>
         <p className="sg-hero__lede">

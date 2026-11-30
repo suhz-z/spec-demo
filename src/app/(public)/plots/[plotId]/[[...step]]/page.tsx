@@ -3,6 +3,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { SITE, getPlot, isFlowStepKey } from "@/components/flow/flow-data";
 import { FlowRoutePage } from "@/components/flow/flow-route-page";
+import { requireCustomerPage } from "@/modules/auth/guards.server";
+import { ACCOUNT_REQUIRED_FLOW_STEPS } from "@/modules/auth/redirect";
 
 type PlotFlowPageProps = {
   params: Promise<{ plotId: string; step?: string[] }>;
@@ -29,6 +31,9 @@ export default async function PlotFlowPage({ params }: PlotFlowPageProps) {
   if (key === "") redirect(`/plots/${plotId}/summary`);
   if (!isFlowStepKey(key)) notFound();
   if (key === "floor-plan" && !plot.hasFloorPlan) notFound();
+  if (ACCOUNT_REQUIRED_FLOW_STEPS.has(key)) {
+    await requireCustomerPage(`/plots/${plotId}/${key}`);
+  }
 
   return <FlowRoutePage plot={plot} step={key} />;
 }

@@ -26,7 +26,6 @@ export function PaymentPendingPage({ plot }: { plot: Plot }) {
         backHref={`/plots/${plot.id}/payment`}
         backLabel="Back to payment"
         title="Payment pending"
-        subtitle={`Plot ${plot.id} · ${plot.area}`}
       />
 
       <div className="flow-state-page">
@@ -75,7 +74,6 @@ export function PaymentFailedPage({ plot }: { plot: Plot }) {
         backHref={`/plots/${plot.id}/payment`}
         backLabel="Back to payment"
         title="Payment failed"
-        subtitle={`Plot ${plot.id} · ${plot.area}`}
       />
 
       <div className="flow-state-page">
@@ -119,7 +117,6 @@ export function PlotTakenPage({ plot }: { plot: Plot }) {
         backHref={`/plots/${plot.id}/payment`}
         backLabel="Back to payment"
         title="Availability changed"
-        subtitle={`Plot ${plot.id} · ${plot.area}`}
       />
 
       <div className="flow-state-page">

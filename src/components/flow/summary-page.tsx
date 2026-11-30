@@ -27,18 +27,22 @@ function splitValue(label: string): [string, string] {
   return separator === -1 ? [label, ""] : [label.slice(0, separator), label.slice(separator + 1)];
 }
 
+const MIN_ZOOM = 0.8;
+const INITIAL_ZOOM = 1.7;
+const MAX_ZOOM = 2.5;
+const ZOOM_STEP = 0.1;
+const PAN_STEP = 40;
+
 export function SummaryPage({ plot }: { plot: Plot }) {
   const [selectedId, setSelectedId] = useState(plot.id);
-  const [zoomScale, setZoomScale] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [zoomScale, setZoomScale] = useState(INITIAL_ZOOM);
+  const [panY, setPanY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     pointerId: number;
-    startX: number;
     startY: number;
-    startPanX: number;
     startPanY: number;
   } | null>(null);
   const didDragRef = useRef(false);
@@ -61,10 +65,11 @@ export function SummaryPage({ plot }: { plot: Plot }) {
     if (!map) return;
     // A native listener is needed because React's wheel listener is passive,
     // so preventDefault there cannot stop the surrounding grid from scrolling.
+    // Wheel zoom stays two-way; the on-screen controls only zoom in.
     const handleWheel = (event: WheelEvent) => {
       event.preventDefault();
-      const zoomDelta = event.deltaY < 0 ? 0.1 : -0.1;
-      setZoomScale((scale) => Math.min(2.5, Math.max(0.8, scale + zoomDelta)));
+      const zoomDelta = event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
+      setZoomScale((scale) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, scale + zoomDelta)));
     };
     map.addEventListener("wheel", handleWheel, { passive: false });
     return () => map.removeEventListener("wheel", handleWheel);
@@ -86,10 +91,8 @@ export function SummaryPage({ plot }: { plot: Plot }) {
     if (event.button !== 0 || (event.target as Element).closest(".plot-summary-zoom")) return;
     dragRef.current = {
       pointerId: event.pointerId,
-      startX: event.clientX,
       startY: event.clientY,
-      startPanX: pan.x,
-      startPanY: pan.y,
+      startPanY: panY,
     };
     didDragRef.current = false;
     setIsDragging(true);
@@ -102,11 +105,10 @@ export function SummaryPage({ plot }: { plot: Plot }) {
   const handlePanMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
-    const deltaX = event.clientX - drag.startX;
     const deltaY = event.clientY - drag.startY;
-    if (Math.abs(deltaX) + Math.abs(deltaY) > 4) didDragRef.current = true;
+    if (Math.abs(deltaY) > 4) didDragRef.current = true;
     if (didDragRef.current) {
-      setPan({ x: drag.startPanX + deltaX, y: drag.startPanY + deltaY });
+      setPanY(drag.startPanY + deltaY);
       event.preventDefault();
     }
   };
@@ -133,7 +135,7 @@ export function SummaryPage({ plot }: { plot: Plot }) {
           <div
             ref={mapRef}
             className={`flow-summary-plan${isDragging ? " flow-summary-plan--dragging" : ""}`}
-            style={{ "--plan-pan-x": `${pan.x}px`, "--plan-pan-y": `${pan.y}px` } as CSSProperties}
+            style={{ "--plan-pan-y": `${panY}px` } as CSSProperties}
             onPointerDown={handlePanStart}
             onPointerMove={handlePanMove}
             onPointerUp={handlePanEnd}
@@ -150,22 +152,36 @@ export function SummaryPage({ plot }: { plot: Plot }) {
               zoomScale={zoomScale}
               onSelect={selectPlot}
             />
-            <div className="plot-summary-zoom" aria-label="Map zoom controls">
+            <div className="plot-summary-zoom" aria-label="Map controls">
               <button
                 type="button"
                 aria-label="Zoom out"
-                disabled={zoomScale <= 0.8}
-                onClick={() => setZoomScale((scale) => Math.max(0.8, scale - 0.1))}
+                disabled={zoomScale <= MIN_ZOOM}
+                onClick={() => setZoomScale((scale) => Math.max(MIN_ZOOM, scale - ZOOM_STEP))}
               >
                 −
               </button>
               <button
                 type="button"
                 aria-label="Zoom in"
-                disabled={zoomScale >= 2.5}
-                onClick={() => setZoomScale((scale) => Math.min(2.5, scale + 0.1))}
+                disabled={zoomScale >= MAX_ZOOM}
+                onClick={() => setZoomScale((scale) => Math.min(MAX_ZOOM, scale + ZOOM_STEP))}
               >
                 +
+              </button>
+              <button
+                type="button"
+                aria-label="Pan up"
+                onClick={() => setPanY((y) => y - PAN_STEP)}
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                aria-label="Pan down"
+                onClick={() => setPanY((y) => y + PAN_STEP)}
+              >
+                ↓
               </button>
               <button
                 type="button"
@@ -179,9 +195,12 @@ export function SummaryPage({ plot }: { plot: Plot }) {
           </div>
         </Card>
 
-        <Card className="flow-payment-card">
+        <Card className="flow-payment-card" role="region" aria-labelledby="summary-plot-title">
           <div className="price-intro">
             <div className="price-title-row">
+              <h2 id="summary-plot-title" className="price-title">
+                {selectedPlot.name}
+              </h2>
               <strong>{formatRupees(pricing.propertyPrice)}</strong>
             </div>
           </div>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { AuthNav } from "@/components/auth/auth-nav";
+
 export function SiteMenu() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -51,6 +53,7 @@ export function SiteMenu() {
         <a href="tel:+919000000000" onClick={() => setOpen(false)}>
           Contact us · +91 90000 00000
         </a>
+        <AuthNav onNavigate={() => setOpen(false)} />
       </nav>
     </div>
   );
