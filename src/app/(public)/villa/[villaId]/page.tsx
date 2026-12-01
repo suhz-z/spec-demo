@@ -8,7 +8,6 @@ import { SitePlanViewer } from "@/components/inventory/site-plan-viewer";
 import { VillaLocationMap } from "@/components/inventory/villa-location-map";
 import { VillaBookingFlow } from "@/components/booking/villa-booking-flow";
 import { getServerEnv } from "@/lib/env";
-import { getCurrentCustomerSession } from "@/modules/auth/session.server";
 import { getResumableHold } from "@/modules/bookings/active-hold.server";
 import { getPublicVillaByCode } from "@/modules/inventory/public-inventory.server";
 import { mapViewSchema } from "@/modules/inventory/types";
@@ -54,8 +53,6 @@ export default async function VillaPage({ params, searchParams }: VillaPageProps
 
   const { villa, fixture, community } = result;
   const environment = getServerEnv();
-  const customer = await getCurrentCustomerSession();
-  const bookingReturnPath = encodeURIComponent(`/villa/${encodeURIComponent(villa.id)}`);
   const villaLabel = villa.type === "3BHK" ? "3 BHK" : villa.type === "4BHK" ? "4 BHK" : undefined;
   const summary = {
     code: villa.id,
@@ -136,36 +133,18 @@ export default async function VillaPage({ params, searchParams }: VillaPageProps
             </strong>
           </div>
         </div>
-        {(villa.status === "available" || villa.status === "reserved" || fixture) &&
-          (customer ? (
-            <VillaBookingFlow
-              villaCode={villa.id}
-              villaLabel={villaLabel}
-              summary={summary}
-              enabled={bookingEnabled}
-              initialHold={resumableHold}
-              disabledReason={disabledReason}
-              termsConfigured={Boolean(environment.BOOKING_TERMS_VERSION)}
-              development={environment.APP_ENV === "development" || environment.APP_ENV === "test"}
-            />
-          ) : (
-            <section className="sg-hold-panel" aria-labelledby="booking-signin-title">
-              <h2 id="booking-signin-title">Sign in to reserve this villa</h2>
-              <p>
-                An account is required before you can place a hold or make a payment. Villa details
-                stay available while you browse.
-              </p>
-              <Link className="sg-cta" href={`/login?next=${bookingReturnPath}`}>
-                Sign in to book <span aria-hidden="true">→</span>
-              </Link>
-              <p>
-                New here?{" "}
-                <Link className="sg-text-link" href={`/signup?next=${bookingReturnPath}`}>
-                  Create an account
-                </Link>
-              </p>
-            </section>
-          ))}
+        {(villa.status === "available" || villa.status === "reserved" || fixture) && (
+          <VillaBookingFlow
+            villaCode={villa.id}
+            villaLabel={villaLabel}
+            summary={summary}
+            enabled={bookingEnabled}
+            initialHold={resumableHold}
+            disabledReason={disabledReason}
+            termsConfigured={Boolean(environment.BOOKING_TERMS_VERSION)}
+            development={environment.APP_ENV === "development" || environment.APP_ENV === "test"}
+          />
+        )}
         <VillaLocationMap villa={villa} community={community} />
         <SitePlanViewer villaCode={villa.id} />
       </Container>

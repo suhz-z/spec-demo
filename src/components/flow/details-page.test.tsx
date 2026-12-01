@@ -59,30 +59,11 @@ describe("DetailsPage", () => {
     expect(screen.getByRole("checkbox")).toBeRequired();
   });
 
-  it("prefills name and email from the signed-in account", () => {
-    render(
-      <FlowProvider>
-        <DetailsPage
-          plot={plot3}
-          initialCustomer={{ name: "Asha Buyer", email: "asha@example.com" }}
-        />
-      </FlowProvider>,
-    );
-
-    expect(screen.getByLabelText("Full name")).toHaveValue("Asha Buyer");
-    expect(screen.getByLabelText("Email address")).toHaveValue("asha@example.com");
-    // Accounts do not hold a mobile number, so the buyer still supplies it.
-    expect(screen.getByLabelText("Mobile number")).toHaveValue("");
-  });
-
-  it("keeps details saved in this session ahead of account defaults", () => {
+  it("restores details saved in this session", () => {
     render(
       <FlowProvider>
         <SeedSavedCustomer customer={SAVED_CUSTOMER} />
-        <DetailsPage
-          plot={plot3}
-          initialCustomer={{ name: "Account Buyer", email: "account@example.com" }}
-        />
+        <DetailsPage plot={plot3} />
       </FlowProvider>,
     );
 

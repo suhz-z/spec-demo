@@ -7,24 +7,14 @@ import { PaymentPage } from "./payment-page";
 import { ReviewPage } from "./review-page";
 import { SummaryPage } from "./summary-page";
 
-type AccountCustomer = { name: string; email: string };
-
-export function FlowRoutePage({
-  plot,
-  step,
-  initialCustomer,
-}: {
-  plot: Plot;
-  step: FlowStepKey;
-  initialCustomer?: AccountCustomer | null;
-}) {
+export function FlowRoutePage({ plot, step }: { plot: Plot; step: FlowStepKey }) {
   switch (step) {
     case "floor-plan":
       return <FloorPlanPage plot={plot} />;
     case "summary":
       return <SummaryPage plot={plot} />;
     case "details":
-      return <DetailsPage plot={plot} initialCustomer={initialCustomer} />;
+      return <DetailsPage plot={plot} />;
     case "review":
       return <ReviewPage plot={plot} />;
     case "payment":

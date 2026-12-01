@@ -2,7 +2,6 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { getServerEnv } from "@/lib/env";
 import { createLogger } from "@/lib/logger";
-import { requireApiCustomer } from "@/modules/auth/guards.server";
 import { getSessionHash, hasSameOrigin } from "@/modules/bookings/session.server";
 import {
   sandboxSimulationInputSchema,
@@ -31,8 +30,6 @@ export async function POST(request: NextRequest) {
     return json({ error: "not_found" }, 404);
   }
   if (!hasSameOrigin(request)) return json({ error: "invalid_origin" }, 403);
-  const authError = requireApiCustomer(request);
-  if (authError) return authError;
 
   const sessionIdHash = getSessionHash(request);
   if (!sessionIdHash) return json({ error: "payment_unavailable" }, 409);

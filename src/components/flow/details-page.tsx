@@ -42,14 +42,7 @@ function validateField(field: "name" | "mobile" | "email", value: string): strin
   return undefined;
 }
 
-export function DetailsPage({
-  plot,
-  initialCustomer,
-}: {
-  plot: Plot;
-  /** Verified account identity used as a starting point for the form. */
-  initialCustomer?: { name: string; email: string } | null;
-}) {
+export function DetailsPage({ plot }: { plot: Plot }) {
   const router = useRouter();
   const { hydrated, customer, acceptedTerms, saveCustomer } = useFlow();
   const pricing = getShowcasePricing();
@@ -58,9 +51,9 @@ export function DetailsPage({
   const [formError, setFormError] = useState("");
 
   const values: Draft = draft ?? {
-    name: hydrated ? (customer?.name ?? initialCustomer?.name ?? "") : "",
+    name: hydrated ? (customer?.name ?? "") : "",
     mobile: hydrated ? (customer?.mobile ?? "") : "",
-    email: hydrated ? (customer?.email ?? initialCustomer?.email ?? "") : "",
+    email: hydrated ? (customer?.email ?? "") : "",
     accepted: hydrated ? acceptedTerms : false,
   };
 

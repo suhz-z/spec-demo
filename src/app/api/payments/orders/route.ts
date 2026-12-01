@@ -2,7 +2,6 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { getServerEnv } from "@/lib/env";
 import { createLogger } from "@/lib/logger";
-import { requireApiCustomer } from "@/modules/auth/guards.server";
 import {
   createPaymentOrder,
   createPaymentOrderInputSchema,
@@ -22,8 +21,6 @@ function json(body: unknown, status = 200) {
 
 export async function POST(request: NextRequest) {
   if (!hasSameOrigin(request)) return json({ error: "invalid_origin" }, 403);
-  const authError = requireApiCustomer(request);
-  if (authError) return authError;
   const sessionIdHash = getSessionHash(request);
   if (!sessionIdHash) return json({ error: "payment_unavailable" }, 409);
 

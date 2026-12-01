@@ -73,7 +73,7 @@ describe("SummaryPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("opens the whole site plan at an increased zoom, without centering on the chosen plot", async () => {
+  it("opens the whole site plan at its default zoom, without centering on the chosen plot", async () => {
     const { container } = renderSummary();
 
     await waitFor(() => {
@@ -81,7 +81,7 @@ describe("SummaryPage", () => {
       expect(plan).toHaveAttribute("viewBox", "100 215 370 430");
       expect(plan).toHaveAttribute("preserveAspectRatio", "xMidYMin meet");
       expect(container.querySelector<HTMLElement>(".sg-demo-plan")).toHaveStyle({
-        "--plan-zoom": "1.7",
+        "--plan-zoom": "1",
       });
     });
   });
@@ -102,7 +102,7 @@ describe("SummaryPage", () => {
     if (!plan) throw new Error("site plan is missing");
 
     fireEvent.click(screen.getByRole("button", { name: "Zoom out" }));
-    expect(Number(plan.style.getPropertyValue("--plan-zoom"))).toBeCloseTo(1.6, 2);
+    expect(Number(plan.style.getPropertyValue("--plan-zoom"))).toBeCloseTo(0.9, 2);
   });
 
   it("pans with the buttons and with vertical drags only", () => {
@@ -127,8 +127,8 @@ describe("SummaryPage", () => {
     if (!plan) throw new Error("site plan is missing");
 
     fireEvent.wheel(map, { deltaY: 120 });
-    expect(Number(plan.style.getPropertyValue("--plan-zoom"))).toBeCloseTo(1.6, 2);
+    expect(Number(plan.style.getPropertyValue("--plan-zoom"))).toBeCloseTo(0.9, 2);
     fireEvent.wheel(map, { deltaY: -120 });
-    expect(Number(plan.style.getPropertyValue("--plan-zoom"))).toBeCloseTo(1.7, 2);
+    expect(Number(plan.style.getPropertyValue("--plan-zoom"))).toBeCloseTo(1, 2);
   });
 });

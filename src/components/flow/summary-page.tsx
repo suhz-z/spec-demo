@@ -28,7 +28,7 @@ function splitValue(label: string): [string, string] {
 }
 
 const MIN_ZOOM = 0.8;
-const INITIAL_ZOOM = 1.7;
+const INITIAL_ZOOM = 1;
 const MAX_ZOOM = 2.5;
 const ZOOM_STEP = 0.1;
 const PAN_STEP = 40;

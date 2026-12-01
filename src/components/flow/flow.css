@@ -438,6 +438,12 @@
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  touch-action: none;
+  cursor: grab;
+}
+
+#wireframe-app .flow-plan-viewport--dragging {
+  cursor: grabbing;
 }
 
 #wireframe-app .flow-plan-zoom-content {
@@ -711,11 +717,11 @@
   cursor: not-allowed;
 }
 
-/* Plot picker keeps its zoom controls beside the scrollable map viewport. */
+/* Plot picker uses the same control placement as the summary map. */
 #wireframe-app .flow-plan-zoom {
-  bottom: auto;
-  top: 50%;
-  transform: translateY(-50%);
+  bottom: var(--sp-16);
+  top: auto;
+  transform: none;
 }
 
 #wireframe-app .flow-payment-card {
@@ -2773,6 +2779,16 @@
   #wireframe-app .flow-summary-grid .flow-summary-plan {
     height: min(440px, calc(100svh - 330px));
     min-height: 260px;
+  }
+}
+
+/* Larger desktops have room to grow the plan into its card; capping it here
+   would leave unused space below the drawing. Fullscreen still uses the
+   viewport height, not the card height. */
+@media (min-width: 901px) and (min-height: 800px) {
+  #wireframe-app .flow-summary-grid .flow-summary-plan:not(:fullscreen) {
+    height: 100%;
+    min-height: 0;
   }
 }
 
