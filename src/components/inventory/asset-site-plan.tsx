@@ -29,8 +29,8 @@ type AssetSitePlanProps = {
   label?: string;
 };
 
-const SITE_PLAN_SRC = "/moolaparambu-site-plan.svg";
-const SITE_PREVIEW_SRC = "/moolaparambu-site-plan-preview.png";
+const SITE_PLAN_SRC = "/moolaparambu-site-plan.svg?v=cropped-1";
+const SITE_PREVIEW_SRC = "/moolaparambu-site-plan-preview.png?v=cropped-1";
 
 function parsePlots(root: Element): SitePlot[] {
   return Array.from(root.querySelectorAll<SVGGElement>("[data-plot]")).flatMap((group) => {
@@ -262,7 +262,7 @@ export function AssetSitePlan({
             src={SITE_PREVIEW_SRC}
             alt="Moolaparambu land subdivision plan showing six plots and the internal access road"
             width={1110}
-            height={1290}
+            height={1100}
             unoptimized
           />
           <p className="sg-plan-loading" role="status">

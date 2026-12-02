@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SitePlanViewer } from "./site-plan-viewer";
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 215 370 430" role="group">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 229 328 325" role="group">
   <g class="plot-group" data-plot="3" tabindex="0" role="button" aria-label="Plot 3, 16.10 cent">
     <path class="plot-shape" d="M149.6 315 L147.2 273.84 Z" />
   </g>

@@ -78,7 +78,7 @@ describe("SummaryPage", () => {
 
     await waitFor(() => {
       const plan = container.querySelector(".sg-demo-plan > svg");
-      expect(plan).toHaveAttribute("viewBox", "100 215 370 430");
+      expect(plan).toHaveAttribute("viewBox", "128 229 328 325");
       expect(plan).toHaveAttribute("preserveAspectRatio", "xMidYMin meet");
       expect(container.querySelector<HTMLElement>(".sg-demo-plan")).toHaveStyle({
         "--plan-zoom": "1",

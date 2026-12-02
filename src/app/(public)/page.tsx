@@ -41,10 +41,10 @@ export default function HomePage() {
               <figure className="landing-plan-frame">
                 <Image
                   className="landing-plan-image"
-                  src="/moolaparambu-site-plan-preview.png"
+                  src="/moolaparambu-site-plan-preview.png?v=cropped-1"
                   alt="Moolaparambu site plan showing six 16.10 cent plots and the internal road"
                   width={1110}
-                  height={1290}
+                  height={1100}
                   priority
                   unoptimized
                 />

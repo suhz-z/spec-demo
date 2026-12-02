@@ -357,11 +357,12 @@
 
 #wireframe-app .flow-plan-layout--selected {
   grid-template-columns: minmax(0, 1fr) 440px;
-  column-gap: var(--sp-40);
+  column-gap: var(--sp-24);
 }
 
 #wireframe-app .flow-summary-grid {
   grid-template-columns: minmax(0, 1fr) 440px;
+  gap: var(--sp-24);
 }
 
 #wireframe-app .flow-plan-main {
@@ -1231,14 +1232,14 @@
   }
 
   #wireframe-app .flow-summary-plan {
-    height: clamp(240px, 40svh, 320px);
-    min-height: 240px;
-    max-height: 320px;
+    height: clamp(280px, calc(40svh + 40px), 360px);
+    min-height: 280px;
+    max-height: 360px;
   }
 
   #wireframe-app .flow-summary-plan img,
   #wireframe-app .flow-summary-plan .sg-demo-plan > svg {
-    max-height: calc(100% - 20px);
+    max-height: 100%;
   }
 
   #wireframe-app .flow-state-page .state-screen h2 {
@@ -2593,13 +2594,42 @@
   padding-top: 0;
 }
 
+#wireframe-app .flow-page:has(.flow-plan-layout) .flow-page-head,
+#wireframe-app .flow-page:has(.flow-summary-grid) .flow-page-head {
+  padding-bottom: var(--sp-8);
+}
+
+#wireframe-app .flow-page:has(.flow-plan-layout) .flow-page-body,
+#wireframe-app .flow-page:has(.flow-summary-grid) .flow-page-body {
+  padding-bottom: var(--sp-8);
+}
+
 /* The site plan card contains its toolbar, drawing and source note. */
 #wireframe-app .flow-plan-layout .flow-plan-main {
+  position: relative;
   border: 1px solid #e5ebe2;
   border-radius: 6px;
   background: #f0f3ed;
   box-shadow: 0 12px 40px rgba(32, 52, 41, 0.06);
-  padding: var(--sp-24);
+  padding: var(--sp-8) var(--sp-16);
+}
+
+#wireframe-app .flow-plan-main .flow-plan-toolbar {
+  position: absolute;
+  z-index: 2;
+  top: var(--sp-8);
+  left: var(--sp-16);
+  right: var(--sp-16);
+  padding-bottom: 0;
+}
+
+#wireframe-app .flow-plan-main .flow-plan-note {
+  position: absolute;
+  z-index: 2;
+  right: var(--sp-16);
+  bottom: var(--sp-8);
+  padding: 0;
+  justify-content: flex-end;
 }
 
 #wireframe-app .flow-plan-layout .flow-plan-stage {
@@ -2609,12 +2639,22 @@
 }
 
 #wireframe-app .flow-summary-card {
+  position: relative;
   align-self: stretch;
   border: 1px solid #e5ebe2;
   border-radius: 6px;
   background: #f0f3ed;
   box-shadow: 0 12px 40px rgba(32, 52, 41, 0.06);
-  padding: var(--sp-24);
+  padding: var(--sp-8) var(--sp-16);
+}
+
+#wireframe-app .flow-summary-card .flow-plan-toolbar {
+  position: absolute;
+  z-index: 2;
+  top: var(--sp-8);
+  left: var(--sp-16);
+  right: var(--sp-16);
+  padding-bottom: 0;
 }
 
 #wireframe-app .flow-summary-grid {
@@ -2622,7 +2662,7 @@
 }
 
 #wireframe-app .flow-summary-plan {
-  height: min(440px, calc(100svh - 330px));
+  height: min(534px, calc(100svh - 236px));
   min-height: 260px;
   max-height: none;
   border: 0;
@@ -2637,7 +2677,9 @@
 
 @media (max-width: 900px) {
   #wireframe-app .flow-summary-plan {
-    height: clamp(240px, 40svh, 320px);
+    height: clamp(334px, calc(40svh + 94px), 414px);
+    min-height: 334px;
+    max-height: 414px;
   }
 }
 
@@ -2757,7 +2799,7 @@
 /* Fit the summary cards inside the available height so their bottoms are never clipped. */
 @media (min-width: 901px) {
   #wireframe-app .flow-summary-grid .flow-summary-card {
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     align-items: stretch;
     height: 100%;
     min-height: 0;
@@ -2777,8 +2819,8 @@
   }
 
   #wireframe-app .flow-summary-grid .flow-summary-plan {
-    height: min(440px, calc(100svh - 330px));
-    min-height: 260px;
+    height: min(534px, calc(100svh - 236px));
+    min-height: 354px;
   }
 }
 

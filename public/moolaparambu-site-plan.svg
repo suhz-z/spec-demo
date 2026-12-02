@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     viewBox="100 215 370 430" role="img" aria-labelledby="title desc">
+     viewBox="128 229 328 325" role="img" aria-labelledby="title desc">
   <title id="title">Moolaparambu - six plot land subdivision plan</title>
-  <desc id="desc">A traced site subdivision drawing showing six plots, the central internal access road, the approach at the southern end, north direction, dimensions and source-listed plot areas.</desc>
+  <desc id="desc">A closely cropped traced site subdivision drawing showing six plots, the central internal access road, north direction, dimensions and source-listed plot areas.</desc>
   <metadata>Vector trace of the supplied MOOLAPARAMBU 2.pdf, page 1. Plot areas and road area are reproduced as printed in the source drawing. Dimensions are reproduced without adding units not stated in the source.</metadata>
   <defs>
     <style>
@@ -31,9 +31,10 @@
     </style>
   </defs>
 
+  <!-- Tight viewBox keeps the six plots, their dimensions, and the north marker
+       visible while excluding the decorative heading, lower legend, and
+       southern approach lines. The background is clipped by the viewBox. -->
   <rect x="100" y="215" width="370" height="430" fill="#f9faf6"/>
-  <text class="heading" x="111" y="227">MOOLAPARAMBU</text>
-  <text class="subheading" x="111" y="235">LAND SUBDIVISION PLAN · KERALA</text>
 
   <!-- Plot parcels, traced from the original survey linework. -->
   <g id="plot-3" class="plot-group" data-plot="3" tabindex="0" role="button" aria-label="Plot 3, 16.10 cent">
@@ -81,8 +82,6 @@
   <!-- Internal access road and southern approach alignment. -->
   <path class="road" d="M287.6 337.8 L291.92 321.6 L305.24 324.96 L263.36 481.08 C260.86 489.02 264.5 498.2 270.18 502.25 L240.92 509.04 Z"/>
   <path class="road-centre" d="M296.5 327 L282.4 379 L268.6 430 L254.7 480"/>
-  <path class="approach" d="M377.12 542.28 L358.64 597.6 L354.44 614.64 L383.72 619.44"/>
-  <path class="approach" d="M363.68 539.04 L345.32 593.76 L337.52 625.92 L381.44 633.12"/>
 
   <!-- Site perimeter emphasis. -->
   <path class="site" d="M147.2 273.84 L181.28 268.44 L236.96 245.28 L255.44 241.56 L258.2 242.4 L294.8 251.04 L318.32 259.44 L349.28 271.56 L383.72 291.84 L398.48 294.84 L437.24 303.6 L431.36 326.88 L422.12 367.56 L415.64 396.24 L402.8 448.44 L398.6 465.36 L383.36 527.16 L382.52 529.2 L377.12 542.28 L359.48 537.96 L298.76 523.08 L272 516.6 L240.92 509.04 L228.2 506.04 L205.16 499.8 L179.24 491.88 L174.8 489.72 L131.48 477.48 L151.28 391.44 L155.12 375.24 L152.36 362.52 L149.6 315 L147.2 273.84"/>

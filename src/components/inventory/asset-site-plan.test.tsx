@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AssetSitePlan } from "./asset-site-plan";
 
 const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 215 370 430" role="group">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="128 229 328 325" role="group">
   <style>.plot-shape { fill: #eef3ec; } .plot-group.selected .plot-shape { fill: #dce9dc; }</style>
   <g id="plot-3" class="plot-group" data-plot="3" tabindex="0" role="button" aria-label="Plot 3, 16.10 cent">
     <title>Plot 3 - 16.10 cent</title>
@@ -27,7 +27,7 @@ describe("AssetSitePlan", () => {
       <AssetSitePlan onSelect={onSelect} onPreview={onPreview} onPlots={onPlots} />,
     );
 
-    expect(fetchMock).toHaveBeenCalledWith("/moolaparambu-site-plan.svg", {
+    expect(fetchMock).toHaveBeenCalledWith("/moolaparambu-site-plan.svg?v=cropped-1", {
       cache: "force-cache",
     });
     const plot = await screen.findByRole("button", { name: /plot 3/i });
@@ -76,7 +76,7 @@ describe("AssetSitePlan", () => {
 
     expect(
       await screen.findByRole("img", { name: /moolaparambu land subdivision plan/i }),
-    ).toHaveAttribute("src", "/moolaparambu-site-plan-preview.png");
+    ).toHaveAttribute("src", "/moolaparambu-site-plan-preview.png?v=cropped-1");
     expect(screen.getByRole("status")).toHaveTextContent(/static preview/i);
   });
 });

@@ -20,7 +20,7 @@ describe("HomePage", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /moolaparambu site plan/i })).toHaveAttribute(
       "src",
-      "/moolaparambu-site-plan-preview.png",
+      "/moolaparambu-site-plan-preview.png?v=cropped-1",
     );
     expect(screen.getByText(/indicative floor plan/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /get started/i })).toHaveAttribute("href", "/plots");
